@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAHADEV ENTERPRISE – Commercial Vehicle Services, Gujarat</title>
+<style>
+:root{--bg:#f6f7fb;--sf:#fff;--tx:#0b1b33;--mu:#55627a;--nv:#0b2a55;--ac:#f59e0b;--bd:#e3e7ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07142b;--sf:#0e2142;--tx:#eef2fa;--mu:#9fb0cc;--bd:#1d3560;color-scheme:dark}}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+.w{max-width:1080px;margin:auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sf);border-bottom:1px solid var(--bd)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:800;letter-spacing:.5px}.logo b{color:var(--ac)}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;border:2px solid var(--ac)}
+.p{background:var(--ac);color:#1a1200}.g{color:var(--tx)}.wa{background:#25d366;border-color:#25d366;color:#04230f}
+.hero{background:linear-gradient(135deg,#0b2a55,#12408a);color:#fff;padding:56px 0 48px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,6vw,48px);line-height:1.12;margin:0 0 14px;max-width:760px}
+.hero p{max-width:640px;color:#cfdcf2;margin:0 0 22px}
+.hero .g{color:#fff}
+.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#fff 0 28px,transparent 28px 56px);opacity:.35}
+.truck{position:absolute;bottom:10px;font-size:34px;animation:drive 14s linear infinite}
+@keyframes drive{from{left:-60px}to{left:100%}}
+@media(prefers-reduced-motion:reduce){.truck{animation:none;left:70%}}
+section{padding:44px 0}
+h2{font-size:26px;margin:0 0 6px}.sub{color:var(--mu);margin:0 0 22px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.card h3{margin:6px 0 8px}.card ul{margin:0;padding-left:18px;color:var(--mu);font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:rgba(245,158,11,.18);color:#b36b00}
+@media(prefers-color-scheme:dark){.tag{color:#fbbf24}}
+.ic{font-size:28px}
+.steps{counter-reset:s;display:grid;gap:10px}
+.steps div{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 14px 12px 52px;position:relative}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--nv);color:#fff;display:grid;place-items:center;font-weight:700}
+.alert{background:#7f1d1d;color:#fff;border-radius:14px;padding:22px}
+.alert h2{margin-bottom:6px}
+details{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{font-weight:600;cursor:pointer}
+footer{background:var(--nv);color:#cfdcf2;padding:28px 0 90px;font-size:13px}
+.fab{position:fixed;right:14px;z-index:9;border-radius:99px;font-weight:700;padding:13px 18px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#wa{bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#25d366;color:#04230f}
+#bot{bottom:calc(70px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#1a1200;border:0;font-size:15px;cursor:pointer}
+#menu{display:none;position:fixed;right:14px;bottom:calc(122px + env(safe-area-inset-bottom,0px));z-index:9;width:min(320px,calc(100vw - 28px));background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#menu a{display:block;padding:9px 10px;border-radius:8px;border:1px solid var(--bd);margin-top:6px;font-size:14px}
+.hero .w{position:relative;z-index:2}#c3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.banks{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));perspective:800px}
+.bk{background:var(--sf);border:1px solid var(--bd);border-top:3px solid var(--ac);border-radius:12px;padding:14px 10px;text-align:center;font-weight:600;font-size:14px;transition:transform .25s,box-shadow .25s}
+.bk:hover{transform:rotateX(10deg) rotateY(-8deg) translateZ(14px);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+#story{position:relative;height:520vh}.stk{position:sticky;top:56px;height:calc(100vh - 56px);height:calc(100svh - 56px);overflow:hidden;background:#bfe3ff}
+#s3d{position:absolute;inset:0;width:100%;height:100%}
+#cap{position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:rgba(11,42,85,.93);color:#fff;border-radius:14px;padding:12px 14px}
+#cap small{color:#fbbf24;font-weight:700}#cap i{display:block;font-size:11px;color:#9fb0cc;font-style:normal;margin-top:4px}
+#chat{position:absolute;right:10px;top:12px;width:min(290px,64vw);display:grid;gap:6px;pointer-events:none}
+.bb{border-radius:12px;padding:9px 11px;font-size:13px;color:#04230f;opacity:0;transform:translateY(10px);transition:.35s;box-shadow:0 2px 8px rgba(0,0,0,.2)}.bb.on{opacity:1;transform:none}.bb.u{background:#dcf8c6}.bb.m{background:#fff}
+#hint{position:absolute;top:12px;left:12px;background:rgba(11,42,85,.85);color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;transition:opacity .3s}
+#story{height:0}.stk{position:static;height:0;overflow:visible;background:none}
+#s3d{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#cap,#chat,#hint{position:fixed;z-index:4}
+#cap{top:calc(62px + env(safe-area-inset-top,0px));bottom:auto;padding:8px 12px;font-size:14px;pointer-events:none}#cap i{display:none}#cta{pointer-events:auto}
+#chat{top:calc(132px + env(safe-area-inset-top,0px));right:10px}
+#hint{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:12px}
+section,.hero,footer{position:relative;z-index:1}
+.hero{background:none}.hero .w{background:rgba(11,42,85,.8);border-radius:18px;padding:22px 18px}
+section>.w{background:rgba(255,255,255,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:18px;padding:22px 18px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) section>.w{background:rgba(7,20,43,.86)}}
+section>.w{background:rgba(255,255,255,.34);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);text-shadow:0 0 6px rgba(255,255,255,.9)}
+.hero .w{background:rgba(11,42,85,.4)}
+.card,.bk,details,.steps div{background:rgba(255,255,255,.55)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) section>.w{background:rgba(7,20,43,.3);text-shadow:0 0 6px rgba(0,0,0,.9)}:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .bk,:root:not([data-theme="light"]) details,:root:not([data-theme="light"]) .steps div{background:rgba(14,33,66,.55)}}
+.alert{background:rgba(127,29,29,.85)}
+section>.w,.hero .w,footer .w{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#fff;--mu:#f1f5ff;text-shadow:0 1px 2px #000,0 0 10px rgba(0,0,0,.85)!important}
+.card,.bk,details,.steps div{background:none!important;border:1.5px solid rgba(255,255,255,.75);color:#fff}
+.alert{background:none!important;border:2.5px solid #ff6b6b}
+footer{background:none;color:#fff;text-shadow:0 1px 2px #000,0 0 8px #000}
+.tag{color:#fde68a!important}
+#cap{top:calc(60px + env(safe-area-inset-top,0px));left:8px;right:8px;background:rgba(11,42,85,.92);border:2px solid #f59e0b;border-radius:16px;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:16px}
+#dots{display:flex;gap:6px;width:100%}#dots span{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.25)}#dots span.on{background:#f59e0b}
+#cap #cn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#f59e0b;color:#1a1200;font-size:28px;font-weight:900;flex:none}
+#cap #ct{font-size:clamp(19px,5.2vw,30px);line-height:1.25;font-weight:800;flex:1;min-width:140px}
+#chat{top:calc(196px + env(safe-area-inset-top,0px))}
+#lg{position:fixed;inset:0;z-index:30;background:rgba(11,42,85,.84);display:none;place-items:center;text-align:center;color:#fff;padding:20px}#lg.on{display:grid}
+#lg h1{font-size:clamp(22px,6vw,34px);line-height:1.4;margin:0 0 22px}#lg button{display:block;width:min(320px,86vw);margin:12px auto;padding:18px;font-size:24px;font-weight:800;border-radius:14px;border:2px solid #f59e0b;background:#f59e0b;color:#1a1200;cursor:pointer}
+#ls{display:flex;gap:4px}#ls button{background:none;border:1.5px solid var(--bd);color:var(--tx);border-radius:8px;padding:5px 9px;font-weight:700;cursor:pointer}#ls button.on{background:var(--ac);color:#1a1200;border-color:var(--ac)}
+</style></head><body>
+<header><div class="w"><div class="logo">MAHADEV <b>ENTERPRISE</b></div><span id="ls"><button data-l="en">EN</button><button data-l="hi">हि</button><button data-l="gu">ગુ</button></span><a class="btn wa" style="padding:7px 14px" href="https://wa.me/918141836452">WhatsApp</a></div></header>
+
+<div class="hero"><div class="w">
+<span class="tag">BHAVNAGAR · SERVING GUJARAT</span>
+<h1 style="margin-top:12px">ALL YOUR COMMERCIAL VEHICLE SERVICES. ONE TRUSTED PARTNER.</h1>
+<p>FASTag, GPS Tracking, Fuel Cards &amp; Commercial Vehicle Insurance – Reliable Support for Truck Owners and Transport Businesses Across Gujarat.</p>
+<a class="btn p" href="#apply">Apply FASTag</a> <a class="btn g" href="#contact">Get Instant Assistance</a> <a class="btn wa" href="https://wa.me/918141836452">WhatsApp Us</a>
+</div></div>
+
+<div id="story"><div class="stk"><canvas id="s3d" aria-hidden="true"></canvas><div id="hint">⬇ नीचे स्क्रॉल करें</div>
+<div id="chat"><div class="bb u">🚛 GJ04XX1234 – टोल पर FASTag blacklist बता रहे हैं</div><div class="bb m"><b>MAHADEV ENTERPRISE</b><br>चिंता मत कीजिए, हम कारण चेक कर रहे हैं (बैलेंस / KYC)।</div><div class="bb m">कारण मिला ✅ ये स्टेप करें, issuer से अपडेट होने पर आप निकल सकते हैं।</div></div>
+<div id="cap"><small id="cn"></small> <b id="ct"></b><a id="cta" class="btn p" href="#help" style="display:none;margin-top:8px;padding:8px 14px">अपनी समस्या बताएँ</a><i>चित्रण – वास्तविक समाधान जारीकर्ता बैंक पर निर्भर है</i></div></div></div>
+<section id="help" style="padding-top:28px"><div class="w"><div class="alert"><h2>FASTag BLACKLISTED? WE ARE HERE TO HELP!</h2><p style="margin:0 0 14px">Stopped at a toll plaza? Tell us the problem. We find the likely cause and show you the solution steps. We guide you to your issuer or the official grievance channel; we cannot remove a blacklist ourselves.</p>
+<div style="display:grid;gap:8px"><input id="vn" placeholder="Vehicle number (e.g. GJ04XX1234)" style="padding:12px;border-radius:8px;border:0;font-size:16px"><input id="tp" placeholder="Toll plaza name (optional)" style="padding:12px;border-radius:8px;border:0;font-size:16px"><select id="pb" onchange="fx()" style="padding:12px;border-radius:8px;border:0;font-size:16px"><option value="">What happened? Select problem</option><option value="bl">Blacklisted / toll plaza stopped my vehicle</option><option value="lb">Low or negative balance</option><option value="kyc">KYC pending or incomplete</option><option value="in">Tag inactive, closed or hotlisted</option><option value="cl">Vehicle class mismatch (wrong vehicle type)</option><option value="sc">Tag not scanning or damaged</option><option value="vn">Wrong vehicle number on tag</option></select></div>
+<div id="sol" style="display:none;background:rgba(255,255,255,.12);border-radius:10px;padding:12px;margin-top:12px;font-size:15px"></div>
+<p style="margin:14px 0 0"><a class="btn wa" id="ug" href="https://wa.me/918141836452?text=FASTag%20blacklist%20help">GET URGENT WHATSAPP SUPPORT</a></p></div></div></section>
+<section id="services"><div class="w"><h2>Our Services</h2><p class="sub">Tags show who provides each service. FASTags are issued only by authorized issuers.</p>
+<div class="grid">
+<div class="card"><div class="ic">🛣️</div><h3>FASTag Services</h3><span class="tag">Assistance by us · Issued by authorized issuer</span><ul><li>New application &amp; replacement</li><li>KYC assistance</li><li>Recharge guidance</li><li>Blacklist assistance</li><li>Vehicle number correction</li><li>Status assistance</li></ul></div>
+<div class="card"><div class="ic">📍</div><h3>GPS Vehicle Tracking</h3><span class="tag">Through authorized partners</span><ul><li>Installation assistance</li><li>Live &amp; fleet tracking</li><li>Vehicle monitoring</li></ul></div>
+<div class="card"><div class="ic">⛽</div><h3>Smart Fuel Cards</h3><span class="tag">Through authorized partners</span><ul><li>Fuel card application</li><li>Fuel management</li><li>Transaction support</li></ul></div>
+<div class="card"><div class="ic">🛡️</div><h3>Commercial Vehicle Insurance</h3><span class="tag">Through authorized partners</span><ul><li>Truck &amp; trailer insurance</li><li>Renewal assistance</li><li>Policy assistance</li></ul></div>
+</div></div></section>
+
+<section id="banks"><div class="w"><h2>FASTag Issuer Banks We Help With</h2><p class="sub">Assistance with FASTags from India's major issuers. Names are shown for reference only; they are not our partners unless stated. Availability of new issuance depends on our authorized partners.</p>
+<div class="banks"><div class="bk">State Bank of India (SBI)</div><div class="bk">HDFC Bank</div><div class="bk">ICICI Bank</div><div class="bk">Axis Bank</div><div class="bk">IDFC FIRST Bank</div><div class="bk">Kotak Mahindra Bank</div><div class="bk">IndusInd Bank</div><div class="bk">Bank of Baroda</div><div class="bk">Punjab National Bank</div><div class="bk">Union Bank of India</div><div class="bk">Canara Bank</div><div class="bk">Bank of India</div><div class="bk">Indian Bank</div><div class="bk">IDBI Bank</div><div class="bk">Yes Bank</div><div class="bk">Federal Bank</div><div class="bk">Equitas Small Finance Bank</div><div class="bk">Karur Vysya Bank</div><div class="bk">South Indian Bank</div><div class="bk">J&amp;K Bank</div><div class="bk">Karnataka Bank</div><div class="bk">Airtel Payments Bank</div><div class="bk">IHMCL NHAI FASTag</div></div></div></section>
+
+
+<section><div class="w"><h2>Why Choose MAHADEV ENTERPRISE?</h2><p class="sub">&nbsp;</p>
+<div class="grid">
+<div class="card">✅ <b>Easy Online Application</b></div><div class="card">💬 <b>WhatsApp Support</b></div><div class="card">🗺️ <b>Gujarat-Wide Service</b></div><div class="card">🚛 <b>Commercial Vehicle Expertise</b></div><div class="card">🧾 <b>Transparent Service Charges</b></div><div class="card">🔔 <b>Order Status Updates</b></div><div class="card">🤝 <b>Personal Assistance</b></div>
+</div></div></section>
+
+<section id="apply"><div class="w"><h2>How It Works</h2><p class="sub">Official issuer charges and our service charge are always shown separately.</p>
+<div class="steps"><div>Select your service</div><div>Submit vehicle details</div><div>Upload required documents</div><div>Complete payment</div><div>Our team processes your request</div><div>Receive updates and delivery information</div></div>
+<p><a class="btn p" href="https://wa.me/918141836452?text=I%20want%20to%20apply%20for%20FASTag">Start Application</a></p></div></section>
+
+<section><div class="w"><h2>Customer Reviews</h2><div class="card" style="color:var(--mu)">Genuine reviews from our customers will appear here once collected. We never publish fake testimonials.</div></div></section>
+
+<section><div class="w"><h2>FAQ</h2><p class="sub">&nbsp;</p>
+<details><summary>Do you issue FASTag yourselves?</summary><p>No. Tags are issued by authorized issuers. We assist with the application and process.</p></details>
+<details><summary>Why is my FASTag blacklisted?</summary><p>Common reasons: low balance, pending KYC, inactive or closed tag, vehicle/class mismatch, or issuer-side restrictions. Your issuer decides; we guide you.</p></details>
+<details><summary>What documents are needed?</summary><p>Usually the vehicle RC and KYC documents. The exact list depends on the issuer and service.</p></details>
+<details><summary>How do refunds work?</summary><p>Eligibility and timelines depend on the payment gateway and partner policy. Refunds are confirmed only after an actual refund transaction.</p></details></div></section>
+
+<section id="lead"><div class="w"><h2>Get a Call Back / कॉल बैक पाएँ</h2><p class="sub">Fill your details. Our team will contact you on WhatsApp or call. / अपनी जानकारी भरें, हमारी टीम आपसे संपर्क करेगी।</p>
+<form id="lf" class="card" style="display:grid;gap:10px;max-width:480px" novalidate>
+<input name="name" placeholder="Your name / आपका नाम" autocomplete="name" style="padding:12px;border-radius:8px;border:1px solid var(--bd);font-size:16px">
+<input name="phone" inputmode="numeric" placeholder="Mobile number (10 digits) / मोबाइल नंबर" autocomplete="tel" style="padding:12px;border-radius:8px;border:1px solid var(--bd);font-size:16px">
+<input name="city" placeholder="City / शहर" style="padding:12px;border-radius:8px;border:1px solid var(--bd);font-size:16px">
+<input name="vehicle_number" placeholder="Vehicle number (optional) / गाड़ी नंबर" style="padding:12px;border-radius:8px;border:1px solid var(--bd);font-size:16px">
+<select name="service_interest" style="padding:12px;border-radius:8px;border:1px solid var(--bd);font-size:16px"><option value="fastag">FASTag</option><option value="gps">GPS Tracking</option><option value="fuel_card">Fuel Card</option><option value="insurance">Vehicle Insurance</option><option value="other">Other / कुछ और</option></select>
+<textarea name="message" rows="2" placeholder="Question (optional) / सवाल" style="padding:12px;border-radius:8px;border:1px solid var(--bd);font-size:16px"></textarea>
+<input name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+<label style="font-size:14px;color:var(--mu);display:flex;gap:8px"><input type="checkbox" name="consent"> <span>I allow MAHADEV ENTERPRISE to contact me by call/WhatsApp. / मैं कॉल या WhatsApp पर संपर्क की अनुमति देता/देती हूँ।</span></label>
+<button type="submit" id="lfb" class="btn p" style="cursor:pointer;font-size:16px">Submit / भेजें</button>
+<p id="lfm" role="status" style="margin:0;font-size:14px"></p>
+</form></div></section>
+<section id="contact"><div class="w"><h2>Contact</h2><div class="card"><b>MAHADEV ENTERPRISE</b><br>Bhavnagar, Gujarat<br>WhatsApp: <a href="https://wa.me/918141836452"><b>8141836452</b></a><p style="color:var(--mu);margin:10px 0 0">Google Maps location: to be added.</p></div></div></section>
+
+<footer><div class="w">MAHADEV ENTERPRISE is an independent service provider. Not a bank or government website. FASTag, GPS, fuel card and insurance products are provided by their respective authorized issuers and partners.</div></footer>
+
+<div id="menu"><b>Welcome to MAHADEV ENTERPRISE!</b><br>How can we help you today?
+<a href="https://wa.me/918141836452?text=New%20FASTag">1. New FASTag</a><a href="https://wa.me/918141836452?text=FASTag%20blacklist%20problem">2. FASTag Blacklist Problem</a><a href="https://wa.me/918141836452?text=FASTag%20replacement">3. FASTag Replacement</a><a href="https://wa.me/918141836452?text=GPS%20tracking">4. GPS Tracking</a><a href="https://wa.me/918141836452?text=Smart%20fuel%20card">5. Smart Fuel Card</a><a href="https://wa.me/918141836452?text=Commercial%20vehicle%20insurance">6. Commercial Vehicle Insurance</a><a href="https://wa.me/918141836452?text=Talk%20to%20team">7. Talk to Our Team</a></div>
+<button class="fab" id="bot" onclick="var m=document.getElementById('menu');m.style.display=m.style.display==='block'?'none':'block'">💬 Help</button>
+<a class="fab" id="wa" href="https://wa.me/918141836452">WhatsApp</a>
+<script>
+var SOL={bl:['Likely causes: low or negative balance, incomplete KYC, or an issuer-side hold.','1) Check balance and KYC in your issuer app. 2) Recharge above the issuer minimum. 3) Complete any pending KYC. 4) Call your issuer helpline and ask for the exact blacklist reason. 5) At the plaza, ask staff how to pay; NHAI rules may apply. 6) Still stuck? NH helpline 1033.'],lb:['Cause: balance is below the issuer minimum.','Recharge, then wait for the issuer to update the status. Time taken depends on the issuer. If still blocked, call the issuer.'],kyc:['Cause: KYC is not complete, so the issuer can restrict the tag.','Complete full KYC with the issuer (RC, ID proof, photo). We can help you collect the documents.'],in:['Cause: tag closed, replaced or hotlisted by the issuer.','Ask the issuer for the reason. You may need a new tag; the old one should be closed first. We can help with the replacement.'],cl:['Cause: tag class does not match the vehicle (e.g. car tag on a truck).','The issuer must correct the class or issue a correct tag. Keep RC ready.'],sc:['Cause: damaged tag, wrong fitting, or reader issue.','Check that the tag is fixed properly on the windshield. If damaged, replace it.'],vn:['Cause: vehicle number on tag differs from RC.','Request a correction from the issuer with a copy of your RC.']};
+function fx(){var p=document.getElementById('pb').value,s=document.getElementById('sol'),v=document.getElementById('vn').value,t=document.getElementById('tp').value;
+if(!p){s.style.display='none';return}
+s.style.display='block';s.innerHTML='<b>'+SOL[p][0]+'</b><br>'+SOL[p][1];
+var o=document.getElementById('pb').selectedOptions[0].text;
+document.getElementById('ug').href='https://wa.me/918141836452?text='+encodeURIComponent('FASTag problem: '+o+'. Vehicle: '+v+'. Toll plaza: '+t)}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){var cv=document.getElementById('c3d');if(!window.THREE||!cv)return;
+var h=cv.parentNode,R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(42,1,.1,300);
+S.add(new THREE.AmbientLight(0xffffff,.75));var L=new THREE.DirectionalLight(0xffffff,.9);L.position.set(6,12,8);S.add(L);
+function M(c){return new THREE.MeshLambertMaterial({color:c})}
+function B(w,hh,d,c,x,y,z,g){var m=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),M(c));m.position.set(x,y,z);g.add(m);return m}
+var gr=new THREE.Mesh(new THREE.PlaneGeometry(80,240),M(0x1d4f9c));gr.rotation.x=-Math.PI/2;gr.position.y=-.03;S.add(gr);
+var rd=new THREE.Mesh(new THREE.PlaneGeometry(6,240),M(0x1b2433));rd.rotation.x=-Math.PI/2;S.add(rd);
+var mv=[];function add(o,z){o.position.z=z;S.add(o);mv.push(o)}
+for(var i=0;i<30;i++){var d=new THREE.Group();B(.2,.03,2,0xffffff,0,.02,0,d);add(d,-100+i*8)}
+for(i=0;i<4;i++){var g=new THREE.Group();B(.4,5,.4,0x888888,-3.6,2.5,0,g);B(.4,5,.4,0x888888,3.6,2.5,0,g);B(7.6,.5,.5,0xf59e0b,0,5.1,0,g);B(3,.9,.15,0x0b2a55,0,4.3,0,g);add(g,-100+i*60)}
+var cs=[0xf59e0b,0x1e5bb8,0xc0392b,0x2e8b57,0xeeeeee];
+for(i=0;i<24;i++){var k=new THREE.Group(),s=i%2?1:-1;B(2.4,2.4,5,cs[i%5],0,1.2,0,k);if(i%3==0)B(2.4,2.4,5,cs[(i+2)%5],0,3.6,0,k);k.position.x=s*(7+(i%4)*3);add(k,-100+i*8.5);k.position.x=s*(7+(i%4)*3)}
+var T=new THREE.Group(),W=[];B(2.2,2.6,5.4,0xf59e0b,0,2.3,-1,T);B(2,.4,7.6,0x222222,0,.85,0,T);B(2,1.9,1.9,0x1e5bb8,0,1.9,3.2,T);B(1.7,.7,.05,0xaee0ff,0,2.3,4.17,T);B(1.6,.3,.05,0xffffff,0,1.2,4.17,T);
+[3.2,.4,-2.6,-3.6].forEach(function(z){[-1.1,1.1].forEach(function(x){var w=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.35,16),M(0x111111));c.rotation.z=Math.PI/2;var r=new THREE.Mesh(new THREE.BoxGeometry(.4,.2,.1),M(0xcccccc));r.position.x=x>0?.2:-.2;w.add(c,r);w.position.set(x,.5,z);T.add(w);W.push(w)})});
+T.position.x=-1;S.add(T);
+var px=0,py=0;addEventListener('pointermove',function(e){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
+function rs(){var w=h.clientWidth,hh=h.clientHeight;R.setSize(w,hh,false);C.aspect=w/hh;C.updateProjectionMatrix();C.position.z=w<600?15:10}
+addEventListener('resize',rs);rs();
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,t=0;
+function f(){if(!document.hidden){t+=.016;mv.forEach(function(o){o.position.z-=.35;if(o.position.z<-100)o.position.z+=240});
+W.forEach(function(w){w.rotation.x-=.35});T.position.y=Math.sin(t*14)*.015;T.position.x=-1+Math.sin(t*.6)*.4;
+C.position.x=8+px*3;C.position.y=3.4-py*1.5;C.lookAt(-1,1.6,1);R.render(S,C)}
+if(!rm)requestAnimationFrame(f)}
+f();})();
+</script>
+<script>
+(function(){var cv=document.getElementById('s3d'),st=document.getElementById('story');if(!window.THREE||!cv)return;
+var stk=cv.parentNode,R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+var S=new THREE.Scene();S.background=new THREE.Color(0x6cc4ff);S.fog=new THREE.Fog(0x6cc4ff,45,140);
+var C=new THREE.PerspectiveCamera(40,1,.1,300);
+S.add(new THREE.HemisphereLight(0xffffff,0x9be07a,1.5));var D=new THREE.DirectionalLight(0xfff3d6,1.3);D.position.set(-8,14,10);S.add(D);
+function cl(x,a,b){return Math.max(a,Math.min(b,x))}function sm(x){x=cl(x,0,1);return x*x*(3-2*x)}function rg(p,a,b){return cl((p-a)/(b-a),0,1)}
+function M(c){return new THREE.MeshLambertMaterial({color:c})}
+function B(w,h,d,c,x,y,z,g){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);(g||S).add(m);return m}
+function tex(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c)}
+function lab(bg,l1,c1,l2,c2){return tex(512,192,function(x,w,h){x.fillStyle=bg;x.fillRect(0,0,w,h);x.textAlign='center';x.fillStyle=c1;x.font='bold 70px sans-serif';x.fillText(l1,w/2,88);x.fillStyle=c2;x.font='bold 52px sans-serif';x.fillText(l2,w/2,155)})}
+function PL(t,w,h,x,y,z){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);S.add(m);return m}
+B(300,.1,120,0x3fd62f,20,-.07,0);B(200,.1,8,0x3a4558,20,-.01,0);B(200,.02,.14,0xffffff,20,.05,3.8);B(200,.02,.14,0xffffff,20,.05,-3.8);
+for(var i=-8;i<26;i++)B(1.6,.02,.14,0xffffff,i*4,.05,0);
+for(i=0;i<22;i++){var x=-30+i*5+(i%3),z=-9-(i%3)*2.5,tr=new THREE.Group();B(.3,1.2,.3,0x6b4a2b,0,.6,0,tr);var cn=new THREE.Mesh(new THREE.ConeGeometry(1.1,3,8),M(0x2f7d3a));cn.position.y=2.6;tr.add(cn);tr.position.set(x,0,z);S.add(tr)}
+[[-20,35],[10,42],[45,38]].forEach(function(a){var h=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),M(0x8ec07c));h.scale.set(28,10,10);h.position.set(a[0],-2,-a[1]-15);S.add(h)});
+var CL=[];for(i=0;i<7;i++){var c=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({color:0xffffff}));c.scale.set(4+i%3,1,1.5);c.position.set(-30+i*14,16+i%3*3,-40);S.add(c);CL.push(c)}
+var T=new THREE.Group(),W=[];B(5.4,2.6,2.2,0xf59e0b,-1,2.3,0,T);B(7.8,.4,2,0x222222,0,.85,0,T);B(1.9,1.9,2,0x1e5bb8,3.2,1.9,0,T);B(.05,.7,1.7,0xaee0ff,4.17,2.3,0,T);B(.05,.3,1.4,0xfff3a0,4.17,1.2,0,T);
+var lb=new THREE.Mesh(new THREE.PlaneGeometry(5,1.25),new THREE.MeshBasicMaterial({map:tex(1024,256,function(x,w,h){x.fillStyle='#f59e0b';x.fillRect(0,0,w,h);x.fillStyle='#0b2a55';x.font='bold 112px sans-serif';x.textAlign='center';x.fillText('MAHADEV',w/2,112);x.fillText('ENTERPRISE',w/2,232)})}));lb.position.set(-1,2.4,1.12);T.add(lb);
+[3.2,.4,-2.6,-3.6].forEach(function(z){[-1.1,1.1].forEach(function(s){var w=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.35,18),M(0x111111));c.rotation.x=Math.PI/2;w.add(c);B(.4,.1,.37,0xcccccc,.2,0,0,w);w.position.set(z,.5,s);T.add(w);W.push(w)})});S.add(T);
+B(.5,5.2,.5,0x888888,7,2.6,4,S);B(.5,5.2,.5,0x888888,7,2.6,-4.3,S);B(1.2,.5,9,0xf59e0b,7,5.4,-.1,S);B(2.6,2.6,2,0xe5e7eb,7.6,1.3,-3.9,S);B(.05,.9,1.4,0x7fb4e6,6.3,1.7,-3.9,S);
+var sR=lab('#7f1d1d','FASTAG','#fff','BLACKLISTED','#fbbf24'),sG=lab('#166534','FASTAG OK','#fff','PASS ✔','#bbf7d0'),sg=PL(sR,3.4,1.28,7.6,3.5,-2.85);PL(lab('#0b2a55','TOLL PLAZA','#fff','गुजरात','#fbbf24'),3.6,1.35,7.6,5.1,-2.85);
+B(.3,1.2,.3,0x444444,7,.6,-3.3,S);var lp=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),new THREE.MeshBasicMaterial({color:0xff2222}));lp.position.set(7,1.4,-3.3);S.add(lp);
+var BR=new THREE.Group();BR.position.set(7,1.1,-3.1);S.add(BR);B(.16,.16,6.4,0xdd2222,0,0,3.2,BR);for(i=0;i<4;i++)B(.18,.18,.7,0xffffff,0,0,.9+i*1.5,BR);
+function fig(sh,pt){var g=new THREE.Group(),L=[],A=[];B(.5,.7,.3,sh,0,1.2,0,g);var h=new THREE.Mesh(new THREE.SphereGeometry(.17,16,12),M(0xc68a5e));h.position.y=1.72;g.add(h);B(.34,.1,.34,0x1a1a1a,0,1.84,0,g);
+[-.12,.12].forEach(function(x){var q=new THREE.Group();q.position.set(x,.85,0);B(.2,.85,.22,pt,0,-.42,0,q);g.add(q);L.push(q)});[-.34,.34].forEach(function(x){var q=new THREE.Group();q.position.set(x,1.5,0);B(.14,.65,.16,sh,0,-.3,0,q);g.add(q);A.push(q)});g.scale.setScalar(1.15);S.add(g);return{g:g,L:L,A:A}}
+var dr=fig(0x2563eb,0x1f2937),sf=fig(0xf97316,0x374151);B(.1,.2,.03,0x25d366,0,-.66,.08,dr.A[1]);sf.g.position.set(7,0,-2.5);sf.g.rotation.y=-1.3;
+var PT=[[4.4,1.3],[5.9,1.9],[6.1,-1.7]],SL=[],TL=0;for(i=0;i<2;i++){var l=Math.hypot(PT[i+1][0]-PT[i][0],PT[i+1][1]-PT[i][1]);SL.push(l);TL+=l}
+function at(t){var d=t*TL,i=0;while(i<1&&d>SL[i]){d-=SL[i];i++}var u=cl(d/SL[i],0,1),a=PT[i],b=PT[i+1];return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,b[0]-a[0],b[1]-a[1]]}
+var CP=[[0,'1','टोल प्लाज़ा की तरफ़ बढ़ते हुए…'],[.2,'2','FASTag ब्लैकलिस्ट! गाड़ी बैरियर पर रुक गई 🚫'],[.28,'3','ड्राइवर बाहर आया — टोल स्टाफ़: "आपका FASTag नहीं चलेगा"'],[.58,'4','ड्राइवर ने महादेव एंटरप्राइज़ को WhatsApp किया 💬'],[.72,'5','कारण चेक हुआ, समाधान के स्टेप मिले ✅'],[.84,'6','बैरियर खुला, गाड़ी आगे बढ़ी 🚚']];
+var E=function(i){return document.getElementById(i)},bb=document.querySelectorAll('.bb'),ci=-1,tg=0,cu=0,tm=0,vis=true,camZ=14;window.rf=function(){ci=-1};
+function pr(){var d=document.documentElement;tg=cl(scrollY/Math.max(1,d.scrollHeight-innerHeight),0,1)}
+function rs(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();camZ=w/h<1?27:14;pr()}
+addEventListener('scroll',pr,{passive:true});addEventListener('resize',rs);rs();cu=tg;
+function upd(p){var tx=p<.8?-16+17.2*sm(rg(p,0,.2)):1.2+46*Math.pow(rg(p,.82,1),2);T.position.x=tx;T.position.y=Math.sin(tm*9)*.01*(tx>1.3||tx<1.1?1:.2);W.forEach(function(w){w.rotation.z=-tx/.5});
+BR.rotation.x=-1.35*sm(rg(p,.76,.82));var ok=p>=.72;sg.material.map=ok?sG:sR;lp.material.color.set(ok?0x22dd55:0xff2222);
+var v=p>.28&&p<.8;dr.g.visible=v;if(v){var t=p<.45?sm(rg(p,.28,.45)):p<.58?1:1-.5*sm(rg(p,.58,.66)),q=at(t),sg2=p>.58?-1:1;dr.g.position.set(q[0],0,q[1]);dr.g.rotation.y=Math.atan2(q[2]*sg2,q[3]*sg2);var mv=(p>.28&&p<.45)||(p>.58&&p<.66),sw=mv?Math.sin(p*300)*.7:0;dr.L[0].rotation.x=sw;dr.L[1].rotation.x=-sw;dr.A[0].rotation.x=-sw;dr.A[1].rotation.x=p>.64?-1.5:sw}
+var wv=p>.45&&p<.6;sf.A[1].rotation.z=wv?-(1.6+Math.sin(tm*12)*.35):0;sf.g.position.y=Math.sin(tm*3)*.01;
+CL.forEach(function(c,i){c.position.x+=.01*(1+i%3)*.3;if(c.position.x>60)c.position.x=-40});
+var fx=Math.max(cl(tx+3,2,6),tx-4);C.position.set(fx+3+Math.sin(tm*.3)*.3,3.6+(camZ>20?2:0),camZ);C.lookAt(fx,1.7,0);
+var k=0;CP.forEach(function(c,i){if(p>=c[0])k=i});if(k!==ci){ci=k;if(!E('dots')){var dv=document.createElement('div');dv.id='dots';dv.innerHTML='<span></span><span></span><span></span><span></span><span></span><span></span>';E('cap').insertBefore(dv,E('cap').firstChild)}E('cn').textContent=CP[k][1];E('ct').textContent=(window.CAPT&&CAPT[window.LG]?CAPT[window.LG][k]:CP[k][2]);var ds=E('dots').children;for(var j=0;j<6;j++)ds[j].className=j<=k?'on':''}
+[.58,.64,.7].forEach(function(a,i){bb[i].classList.toggle('on',p>a)});E('cta').style.display=p>.86?'inline-block':'none';E('hint').style.opacity=p>.03?0:1}
+function fr(){tm+=.03;cu+=(tg-cu)*.14;if(vis){upd(cu);R.render(S,C)}requestAnimationFrame(fr)}fr();})();
+</script>
+<div id="lg"><div><h1>Choose your language<br>भाषा चुनें<br>ભાષા પસંદ કરો</h1><button data-l="en">English</button><button data-l="hi">हिन्दी</button><button data-l="gu">ગુજરાતી</button></div></div>
+<script>
+(function(){var R=[
+['BHAVNAGAR · SERVING GUJARAT','भावनगर · पूरे गुजरात में सेवा','ભાવનગર · સમગ્ર ગુજરાતમાં સેવા'],
+['ALL YOUR COMMERCIAL VEHICLE SERVICES. ONE TRUSTED PARTNER.','आपकी सभी कमर्शियल वाहन सेवाएँ। एक भरोसेमंद साथी।','તમારી તમામ કમર્શિયલ વાહન સેવાઓ. એક વિશ્વસનીય ભાગીદાર.'],
+['FASTag, GPS Tracking, Fuel Cards & Commercial Vehicle Insurance – Reliable Support for Truck Owners and Transport Businesses Across Gujarat.','FASTag, GPS ट्रैकिंग, फ्यूल कार्ड और कमर्शियल वाहन बीमा – पूरे गुजरात में ट्रक मालिकों और ट्रांसपोर्ट कारोबार के लिए भरोसेमंद सहयोग।','FASTag, GPS ટ્રેકિંગ, ફ્યુઅલ કાર્ડ અને કમર્શિયલ વાહન વીમો – સમગ્ર ગુજરાતમાં ટ્રક માલિકો અને ટ્રાન્સપોર્ટ વ્યવસાય માટે વિશ્વસનીય સહાય.'],
+['Apply FASTag','FASTag के लिए आवेदन करें','FASTag માટે અરજી કરો'],['Get Instant Assistance','तुरंत सहायता पाएँ','તરત સહાય મેળવો'],['WhatsApp Us','WhatsApp करें','WhatsApp કરો'],
+['FASTag BLACKLISTED? WE ARE HERE TO HELP!','FASTag ब्लैकलिस्ट हो गया? हम आपकी मदद के लिए हैं!','FASTag બ્લેકલિસ્ટ થયું? અમે મદદ માટે છીએ!'],
+['Stopped at a toll plaza? Tell us the problem. We find the likely cause and show you the solution steps. We guide you to your issuer or the official grievance channel; we cannot remove a blacklist ourselves.','टोल प्लाज़ा पर रोक दिया? हमें समस्या बताइए। हम संभावित कारण ढूँढकर समाधान के स्टेप बताते हैं। हम आपको आपके जारीकर्ता या आधिकारिक शिकायत चैनल तक पहुँचाते हैं; ब्लैकलिस्ट हम खुद नहीं हटा सकते।','ટોલ પ્લાઝા પર રોકી દીધા? અમને સમસ્યા જણાવો. અમે સંભવિત કારણ શોધી ઉકેલના સ્ટેપ બતાવીએ છીએ. અમે તમને તમારા ઇશ્યુઅર અથવા અધિકૃત ફરિયાદ ચેનલ સુધી માર્ગદર્શન આપીએ છીએ; બ્લેકલિસ્ટ અમે જાતે હટાવી શકતા નથી.'],
+['What happened? Select problem','क्या हुआ? समस्या चुनें','શું થયું? સમસ્યા પસંદ કરો'],['Blacklisted / toll plaza stopped my vehicle','ब्लैकलिस्ट / टोल पर गाड़ी रोकी','બ્લેકલિસ્ટ / ટોલ પર ગાડી રોકી'],['Low or negative balance','बैलेंस कम या माइनस','બેલેન્સ ઓછું અથવા માઇનસ'],['KYC pending or incomplete','KYC बाकी या अधूरा','KYC બાકી અથવા અધૂરું'],['Tag inactive, closed or hotlisted','टैग बंद, क्लोज़ या हॉटलिस्ट','ટેગ બંધ, ક્લોઝ અથવા હૉટલિસ્ટ'],['Vehicle class mismatch (wrong vehicle type)','गाड़ी की क्लास मिसमैच (गलत वाहन प्रकार)','વાહન ક્લાસ મિસમેચ (ખોટો વાહન પ્રકાર)'],['Tag not scanning or damaged','टैग स्कैन नहीं हो रहा या खराब','ટેગ સ્કેન થતું નથી અથવા ખરાબ'],['Wrong vehicle number on tag','टैग पर गलत गाड़ी नंबर','ટેગ પર ખોટો વાહન નંબર'],['GET URGENT WHATSAPP SUPPORT','तुरंत WhatsApp सहायता पाएँ','તાત્કાલિક WhatsApp સહાય મેળવો'],
+['Our Services','हमारी सेवाएँ','અમારી સેવાઓ'],['Tags show who provides each service. FASTags are issued only by authorized issuers.','टैग बताते हैं कि हर सेवा कौन देता है। FASTag सिर्फ़ अधिकृत जारीकर्ता जारी करते हैं।','ટેગ બતાવે છે કે દરેક સેવા કોણ આપે છે. FASTag ફક્ત અધિકૃત ઇશ્યુઅર જ જારી કરે છે.'],
+['Assistance by us · Issued by authorized issuer','सहायता हमारी · जारी अधिकृत जारीकर्ता द्वारा','સહાય અમારી · જારી અધિકૃત ઇશ્યુઅર દ્વારા'],['Through authorized partners','अधिकृत पार्टनर के माध्यम से','અધિકૃત પાર્ટનર દ્વારા'],
+['FASTag Services','FASTag सेवाएँ','FASTag સેવાઓ'],['GPS Vehicle Tracking','GPS वाहन ट्रैकिंग','GPS વાહન ટ્રેકિંગ'],['Smart Fuel Cards','स्मार्ट फ्यूल कार्ड','સ્માર્ટ ફ્યુઅલ કાર્ડ'],['Commercial Vehicle Insurance','कमर्शियल वाहन बीमा','કમર્શિયલ વાહન વીમો'],
+['New application & replacement','नया आवेदन और रिप्लेसमेंट','નવી અરજી અને રિપ્લેસમેન્ટ'],['KYC assistance','KYC सहायता','KYC સહાય'],['Recharge guidance','रिचार्ज मार्गदर्शन','રિચાર્જ માર્ગદર્શન'],['Blacklist assistance','ब्लैकलिस्ट सहायता','બ્લેકલિસ્ટ સહાય'],['Vehicle number correction','गाड़ी नंबर सुधार','વાહન નંબર સુધારો'],['Status assistance','स्टेटस सहायता','સ્ટેટસ સહાય'],['Installation assistance','इंस्टॉलेशन सहायता','ઇન્સ્ટોલેશન સહાય'],['Live & fleet tracking','लाइव और फ्लीट ट्रैकिंग','લાઇવ અને ફ્લીટ ટ્રેકિંગ'],['Vehicle monitoring','वाहन मॉनिटरिंग','વાહન મોનિટરિંગ'],['Fuel card application','फ्यूल कार्ड आवेदन','ફ્યુઅલ કાર્ડ અરજી'],['Fuel management','फ्यूल मैनेजमेंट','ફ્યુઅલ મેનેજમેન્ટ'],['Transaction support','ट्रांजैक्शन सहायता','ટ્રાન્ઝેક્શન સહાય'],['Truck & trailer insurance','ट्रक और ट्रेलर बीमा','ટ્રક અને ટ્રેલર વીમો'],['Renewal assistance','रिन्यूअल सहायता','રિન્યૂઅલ સહાય'],['Policy assistance','पॉलिसी सहायता','પોલિસી સહાય'],
+['FASTag Issuer Banks We Help With','FASTag जारीकर्ता बैंक जिनमें हम मदद करते हैं','FASTag ઇશ્યુઅર બેંકો જેમાં અમે મદદ કરીએ છીએ'],
+['Why Choose MAHADEV ENTERPRISE?','MAHADEV ENTERPRISE क्यों चुनें?','MAHADEV ENTERPRISE શા માટે પસંદ કરો?'],['Easy Online Application','आसान ऑनलाइन आवेदन','સરળ ઓનલાઇન અરજી'],['WhatsApp Support','WhatsApp सहायता','WhatsApp સહાય'],['Gujarat-Wide Service','पूरे गुजरात में सेवा','સમગ્ર ગુજરાતમાં સેવા'],['Commercial Vehicle Expertise','कमर्शियल वाहन विशेषज्ञता','કમર્શિયલ વાહન નિપુણતા'],['Transparent Service Charges','पारदर्शी सेवा शुल्क','પારદર્શક સેવા ચાર્જ'],['Order Status Updates','ऑर्डर स्टेटस अपडेट','ઓર્ડર સ્ટેટસ અપડેટ'],['Personal Assistance','व्यक्तिगत सहायता','વ્યક્તિગત સહાય'],
+['How It Works','यह कैसे काम करता है','આ કેવી રીતે કામ કરે છે'],['Official issuer charges and our service charge are always shown separately.','जारीकर्ता का आधिकारिक शुल्क और हमारा सेवा शुल्क हमेशा अलग-अलग दिखाया जाता है।','ઇશ્યુઅરનો અધિકૃત ચાર્જ અને અમારો સેવા ચાર્જ હંમેશા અલગ બતાવવામાં આવે છે.'],
+['Select your service','अपनी सेवा चुनें','તમારી સેવા પસંદ કરો'],['Submit vehicle details','गाड़ी की जानकारी भरें','વાહનની વિગતો ભરો'],['Upload required documents','ज़रूरी दस्तावेज़ अपलोड करें','જરૂરી દસ્તાવેજ અપલોડ કરો'],['Complete payment','पेमेंट पूरा करें','પેમેન્ટ પૂરું કરો'],['Our team processes your request','हमारी टीम आपका अनुरोध प्रोसेस करती है','અમારી ટીમ તમારી વિનંતી પર કાર્યવાહી કરે છે'],['Receive updates and delivery information','अपडेट और डिलीवरी की जानकारी पाएँ','અપડેટ અને ડિલિવરીની માહિતી મેળવો'],['Start Application','आवेदन शुरू करें','અરજી શરૂ કરો'],
+['Customer Reviews','ग्राहक समीक्षाएँ','ગ્રાહક સમીક્ષાઓ'],['Contact','संपर्क','સંપર્ક'],['FAQ','अक्सर पूछे जाने वाले प्रश्न','વારંવાર પૂછાતા પ્રશ્નો'],
+['Welcome to MAHADEV ENTERPRISE!','MAHADEV ENTERPRISE में आपका स्वागत है!','MAHADEV ENTERPRISE માં આપનું સ્વાગત છે!'],['How can we help you today?','आज हम आपकी कैसे मदद करें?','આજે અમે તમને કેવી રીતે મદદ કરી શકીએ?'],['1. New FASTag','1. नया FASTag','1. નવું FASTag'],['2. FASTag Blacklist Problem','2. FASTag ब्लैकलिस्ट समस्या','2. FASTag બ્લેકલિસ્ટ સમસ્યા'],['3. FASTag Replacement','3. FASTag रिप्लेसमेंट','3. FASTag રિપ્લેસમેન્ટ'],['4. GPS Tracking','4. GPS ट्रैकिंग','4. GPS ટ્રેકિંગ'],['5. Smart Fuel Card','5. स्मार्ट फ्यूल कार्ड','5. સ્માર્ટ ફ્યુઅલ કાર્ડ'],['6. Commercial Vehicle Insurance','6. कमर्शियल वाहन बीमा','6. કમર્શિયલ વાહન વીમો'],['7. Talk to Our Team','7. हमारी टीम से बात करें','7. અમારી ટીમ સાથે વાત કરો'],['💬 Help','💬 मदद','💬 મદદ']];
+var D={};R.forEach(function(r){D[r[0]]={hi:r[1],gu:r[2]}});
+var CAPT={en:['Approaching the toll plaza…','FASTag blacklisted! Vehicle stopped at the barrier 🚫','Driver steps out — toll staff: “Your FASTag won’t work”','Driver contacts MAHADEV ENTERPRISE on WhatsApp 💬','Cause checked, solution steps received ✅','Barrier opens, vehicle moves on 🚚'],hi:['टोल प्लाज़ा की तरफ़ बढ़ते हुए…','FASTag ब्लैकलिस्ट! गाड़ी बैरियर पर रुक गई 🚫','ड्राइवर बाहर आया — टोल स्टाफ़: “आपका FASTag नहीं चलेगा”','ड्राइवर ने महादेव एंटरप्राइज़ को WhatsApp किया 💬','कारण चेक हुआ, समाधान के स्टेप मिले ✅','बैरियर खुला, गाड़ी आगे बढ़ी 🚚'],gu:['ટોલ પ્લાઝા તરફ આગળ વધતા…','FASTag બ્લેકલિસ્ટ! ગાડી બેરિયર પર અટકી ગઈ 🚫','ડ્રાઇવર બહાર આવ્યો — ટોલ સ્ટાફ: “તમારું FASTag નહીં ચાલે”','ડ્રાઇવરે મહાદેવ એન્ટરપ્રાઇઝને WhatsApp કર્યું 💬','કારણ ચકાસાયું, ઉકેલના સ્ટેપ મળ્યા ✅','બેરિયર ખૂલ્યું, ગાડી આગળ વધી 🚚']};
+var CH={en:['🚛 GJ04XX1234 – Toll shows my FASTag is blacklisted','<b>MAHADEV ENTERPRISE</b><br>Don’t worry, we are checking the reason (balance / KYC).','Reason found ✅ Follow these steps; once the issuer updates, you can move on.'],hi:['🚛 GJ04XX1234 – टोल पर FASTag blacklist बता रहे हैं','<b>MAHADEV ENTERPRISE</b><br>चिंता मत कीजिए, हम कारण चेक कर रहे हैं (बैलेंस / KYC)।','कारण मिला ✅ ये स्टेप करें, issuer से अपडेट होने पर आप निकल सकते हैं।'],gu:['🚛 GJ04XX1234 – ટોલ પર FASTag બ્લેકલિસ્ટ બતાવે છે','<b>MAHADEV ENTERPRISE</b><br>ચિંતા ન કરો, અમે કારણ (બેલેન્સ / KYC) ચકાસી રહ્યા છીએ.','કારણ મળ્યું ✅ આ સ્ટેપ કરો, issuer અપડેટ કરે પછી તમે નીકળી શકો છો.']};
+var HT={en:'⬇ Scroll down',hi:'⬇ नीचे स्क्रॉल करें',gu:'⬇ નીચે સ્ક્રોલ કરો'},CT={en:'Tell us your problem',hi:'अपनी समस्या बताएँ',gu:'તમારી સમસ્યા જણાવો'},P1={en:'Vehicle number (e.g. GJ04XX1234)',hi:'गाड़ी नंबर (जैसे GJ04XX1234)',gu:'વાહન નંબર (દા.ત. GJ04XX1234)'},P2={en:'Toll plaza name (optional)',hi:'टोल प्लाज़ा का नाम (वैकल्पिक)',gu:'ટોલ પ્લાઝાનું નામ (વૈકલ્પિક)'};
+var ns=[],tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+while(n=tw.nextNode()){var pn=n.parentNode.nodeName;if(pn==='SCRIPT'||pn==='STYLE')continue;var t=n.nodeValue.trim();if(D[t])ns.push([n,n.nodeValue,t])}
+function q(s){return document.querySelectorAll(s)}
+function set(l){window.LG=l;try{localStorage.setItem('lg',l)}catch(e){}
+ns.forEach(function(a){a[0].nodeValue=l==='en'?a[1]:a[1].replace(a[2],D[a[2]][l])});
+q('.bb').forEach(function(b,i){b.innerHTML=CH[l][i]});
+document.getElementById('hint').textContent=HT[l];document.getElementById('cta').textContent=CT[l];
+document.getElementById('vn').placeholder=P1[l];document.getElementById('tp').placeholder=P2[l];
+document.documentElement.lang=l;window.CAPT=CAPT;if(window.rf)rf();
+q('#ls button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+document.getElementById('lg').classList.remove('on');
+if(document.getElementById('pb').value&&window.fx)fx()}
+q('#lg button,#ls button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+var sv=null;try{sv=localStorage.getItem('lg')}catch(e){}
+set(sv||'en');if(!sv)document.getElementById('lg').classList.add('on');
+})();
+</script>
+<script>
+(function(){
+var URL_="https://hmzijenygvjqdyxjuwkr.supabase.co/functions/v1/submit-lead";
+var f=document.getElementById('lf');if(!f)return;
+var m=document.getElementById('lfm'),b=document.getElementById('lfb');
+function say(t,ok){m.textContent=t;m.style.color=ok?'#15803d':'#b91c1c'}
+f.addEventListener('submit',function(e){
+e.preventDefault();
+var d=new FormData(f),q=new URLSearchParams(location.search);
+var name=(d.get('name')||'').trim(),ph=(d.get('phone')||'').replace(/\D/g,'').slice(-10);
+if(name.length<2){say('Please enter your name / नाम लिखें',0);return}
+if(!/^[6-9]\d{9}$/.test(ph)){say('Enter a valid 10-digit mobile number / सही मोबाइल नंबर लिखें',0);return}
+if(!d.get('consent')){say('Please tick the permission box / अनुमति पर टिक करें',0);return}
+b.disabled=true;say('Sending... / भेज रहे हैं...',1);
+fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+name:name,phone:ph,city:d.get('city'),vehicle_number:d.get('vehicle_number'),
+service_interest:d.get('service_interest'),message:d.get('message'),consent:true,
+website_url:d.get('website_url'),utm_source:q.get('utm_source'),utm_campaign:q.get('utm_campaign')})})
+.then(function(r){return r.json()}).then(function(j){
+if(j&&j.ok){f.reset();say('Thank you! Our team will contact you soon. / धन्यवाद! हम जल्दी संपर्क करेंगे।',1)}
+else{say((j&&j.error)||'Could not send. Please WhatsApp us. / WhatsApp करें',0)}
+}).catch(function(){say('Network problem. Please WhatsApp us. / नेटवर्क समस्या, WhatsApp करें',0)})
+.then(function(){b.disabled=false});
+});
+})();
+</script>
+</body></html>
