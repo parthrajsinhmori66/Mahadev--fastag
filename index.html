@@ -83,7 +83,18 @@ footer{background:none;color:#fff;text-shadow:0 1px 2px #000,0 0 8px #000}
 #lg{position:fixed;inset:0;z-index:30;background:rgba(11,42,85,.84);display:none;place-items:center;text-align:center;color:#fff;padding:20px}#lg.on{display:grid}
 #lg h1{font-size:clamp(22px,6vw,34px);line-height:1.4;margin:0 0 22px}#lg button{display:block;width:min(320px,86vw);margin:12px auto;padding:18px;font-size:24px;font-weight:800;border-radius:14px;border:2px solid #f59e0b;background:#f59e0b;color:#1a1200;cursor:pointer}
 #ls{display:flex;gap:4px}#ls button{background:none;border:1.5px solid var(--bd);color:var(--tx);border-radius:8px;padding:5px 9px;font-weight:700;cursor:pointer}#ls button.on{background:var(--ac);color:#1a1200;border-color:var(--ac)}
-#lead>.w{background:#0b2a55!important;color:#fff!important;text-shadow:none!important;backdrop-filter:none!important;border-radius:18px;padding:22px 18px}#lead h2,#lead .sub{color:#fff!important;text-shadow:none!important}#lead .card{background:#fff!important;color:#111!important;text-shadow:none!important}#lead label,#lead label span{color:#111!important;text-shadow:none!important}#lfm{color:#111}#lead{scroll-margin-top:150px}#cbk{position:fixed;left:12px;bottom:64px;z-index:60;background:#f59e0b;color:#1a1200;font-weight:700;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}</style></head><body>
+#lead>.w{background:#0b2a55!important;color:#fff!important;text-shadow:none!important;backdrop-filter:none!important;border-radius:18px;padding:22px 18px}#lead h2,#lead .sub{color:#fff!important;text-shadow:none!important}#lead .card{background:#fff!important;color:#111!important;text-shadow:none!important}#lead label,#lead label span{color:#111!important;text-shadow:none!important}#lfm{color:#111}#lead{scroll-margin-top:150px}#cbk{position:fixed;left:12px;bottom:64px;z-index:60;background:#f59e0b;color:#1a1200;font-weight:700;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}div.hero>.w{background:rgba(8,28,60,.93)!important;color:#fff!important;text-shadow:none!important;border-radius:18px;padding:22px 18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+div.hero>.w p{color:#e6eefc!important}
+div.hero .g{background:rgba(255,255,255,.14);border-color:#fff;color:#fff}
+.btn{text-shadow:none!important}
+#cap:has(#ct:empty){display:none!important}
+#help .alert{background:#fee2e2!important;border:2px solid #dc2626!important;color:#000!important;text-shadow:none!important;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#help .alert h2,#help .alert p,#help .alert div{color:#000!important;text-shadow:none!important}
+#help #sol{background:rgba(255,255,255,.85)!important;color:#000!important;border:1px solid #fca5a5}
+#help input,#help select{border:1.5px solid #9ca3af!important}
+#help input,#help select{width:100%;min-width:0;color:#111!important;background:#fff!important;text-shadow:none!important}
+#help #ug{background:#25d366!important;color:#04230f!important;font-weight:800;font-size:17px;text-shadow:none!important;border:2px solid #fff!important}
+</style></head><body>
 <header><div class="w"><div class="logo">MAHADEV <b>ENTERPRISE</b></div><span id="ls"><button data-l="en">EN</button><button data-l="hi">हि</button><button data-l="gu">ગુ</button></span><a class="btn wa" style="padding:7px 14px" href="https://wa.me/918141836452">WhatsApp</a></div></header>
 
 <div class="hero"><div class="w">
@@ -273,7 +284,8 @@ set(sv||'en');if(!sv)document.getElementById('lg').classList.add('on');
 </script>
 <script>
 (function(){
-var URL_="https://hmzijenygvjqdyxjuwkr.supabase.co/functions/v1/submit-lead";
+var URLS=["https://hmzijenygvjqdyxjuwkr.supabase.co/functions/v1/submit-lead","https://hmzijenygvjqdyxjuwkr.supabase.co/functions/v1/SUBMIT-LEAD"];
+function post(i,body){return fetch(URLS[i],{method:'POST',headers:{'Content-Type':'application/json'},body:body}).then(function(r){if(r.status===404&&i+1<URLS.length)return post(i+1,body);return r}).catch(function(e){if(i+1<URLS.length)return post(i+1,body);throw e})}
 var f=document.getElementById('lf');if(!f)return;
 var m=document.getElementById('lfm'),b=document.getElementById('lfb');
 function say(t,ok){m.textContent=t;m.style.color=ok?'#15803d':'#b91c1c'}
@@ -285,10 +297,10 @@ if(name.length<2){say('Please enter your name / नाम लिखें',0);re
 if(!/^[6-9]\d{9}$/.test(ph)){say('Enter a valid 10-digit mobile number / सही मोबाइल नंबर लिखें',0);return}
 if(!d.get('consent')){say('Please tick the permission box / अनुमति पर टिक करें',0);return}
 b.disabled=true;say('Sending... / भेज रहे हैं...',1);
-fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+post(0,JSON.stringify({
 name:name,phone:ph,city:d.get('city'),vehicle_number:d.get('vehicle_number'),
 service_interest:d.get('service_interest'),message:d.get('message'),consent:true,
-website_url:d.get('website_url'),utm_source:q.get('utm_source'),utm_campaign:q.get('utm_campaign')})})
+website_url:d.get('website_url'),utm_source:q.get('utm_source'),utm_campaign:q.get('utm_campaign')}))
 .then(function(r){return r.json()}).then(function(j){
 if(j&&j.ok){f.reset();say('Thank you! Our team will contact you soon. / धन्यवाद! हम जल्दी संपर्क करेंगे।',1)}
 else{say((j&&j.error)||'Could not send. Please WhatsApp us. / WhatsApp करें',0)}
