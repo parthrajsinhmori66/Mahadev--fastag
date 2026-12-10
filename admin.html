@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Private leads panel for MAHADEV ENTERPRISE. The owner logs in with a password, sees website leads, calls or WhatsApps them, and updates status and notes.">
+<title>लीड्स – MAHADEV ENTERPRISE</title>
+<style>
+:root{--navy:#0b2a55;--amber:#f59e0b;--bg:#eef1f6;--card:#fff;--tx:#14213d;--mu:#5b6678;--bd:#d6dce8;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Noto Sans Gujarati",sans-serif}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 14px calc(10px)}
+.top h1{margin:0;font-size:18px;font-weight:700}
+.top .sum{margin:2px 0 0;font-size:13px;color:#cfdcf5}
+.bar{display:flex;gap:8px;margin-top:10px}
+.bar select{flex:1;min-width:0;padding:9px 10px;border-radius:8px;border:0;background:#fff;color:var(--tx)}
+.bar button{padding:9px 14px;border-radius:8px;border:0;background:var(--amber);color:#1a1200;font-weight:700}
+.bar button.ghost{background:transparent;border:1px solid #6f87b3;color:#fff;font-weight:500}
+main{padding:12px 12px 40px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border-radius:12px;padding:14px;margin:0 0 12px;border:1px solid var(--bd);border-left-width:5px}
+.card.s-new{border-left-color:var(--amber)}
+.card.s-contacted,.card.s-follow_up{border-left-color:#2563eb}
+.card.s-won{border-left-color:var(--ok)}
+.card.s-lost{border-left-color:#9aa4b5}
+.row1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nm{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.when{font-size:12px;color:var(--mu);white-space:nowrap}
+.ph{font-size:17px;margin:2px 0 6px;letter-spacing:.3px}
+.meta{font-size:14px;color:var(--mu);margin:0 0 4px;overflow-wrap:anywhere}
+.msg{font-size:14px;background:#f5f7fb;border-radius:8px;padding:8px 10px;margin:6px 0 8px;overflow-wrap:anywhere}
+.act{display:flex;gap:8px;margin:8px 0 10px}
+.act a{flex:1;text-align:center;text-decoration:none;padding:11px 8px;border-radius:9px;font-weight:700;color:#fff}
+.act .call{background:var(--navy)}
+.act .wa{background:#1fa855}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f select,.f textarea{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--bd);background:#fff}
+.f textarea{grid-column:1/-1;min-height:60px;resize:vertical}
+.save{margin-top:8px;display:flex;align-items:center;gap:10px}
+.save button{padding:9px 16px;border-radius:8px;border:0;background:var(--navy);color:#fff;font-weight:700}
+.save span{font-size:14px}
+.ok{color:var(--ok)}.er{color:var(--bad)}
+.empty{text-align:center;color:var(--mu);padding:40px 16px}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{width:100%;max-width:360px;background:#fff;border-radius:14px;padding:22px;border:1px solid var(--bd)}
+.box h1{margin:0 0 4px;font-size:20px;color:var(--navy)}
+.box p{margin:0 0 14px;color:var(--mu);font-size:14px}
+.box input{width:100%;padding:12px;border-radius:9px;border:1px solid var(--bd);margin-bottom:10px;font-size:16px}
+.box button{width:100%;padding:12px;border-radius:9px;border:0;background:var(--amber);color:#1a1200;font-weight:700;font-size:16px}
+#lerr{margin:10px 0 0;font-size:14px;color:var(--bad);min-height:20px}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form class="box" id="lform">
+    <h1>MAHADEV ENTERPRISE</h1>
+    <p>लीड देखने के लिए पासवर्ड डालें।</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="पासवर्ड" required>
+    <button type="submit" id="lbtn">खोलें</button>
+    <p id="lerr" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <div class="top">
+    <h1>लीड्स</h1>
+    <p class="sum" id="sum">लोड हो रहा है…</p>
+    <div class="bar">
+      <select id="flt" aria-label="छाँटें">
+        <option value="all">सभी</option>
+        <option value="new">नई</option>
+        <option value="contacted">बात हुई</option>
+        <option value="follow_up">फॉलो-अप</option>
+        <option value="won">जीती</option>
+        <option value="lost">हारी</option>
+      </select>
+      <button type="button" id="ref">ताज़ा करें</button>
+      <button type="button" id="out" class="ghost">बाहर</button>
+    </div>
+  </div>
+  <main id="list"></main>
+</div>
+
+<script>
+(function(){
+var URLS=["https://hmzijenygvjqdyxjuwkr.supabase.co/functions/v1/leads-admin","https://hmzijenygvjqdyxjuwkr.supabase.co/functions/v1/LEADS-ADMIN"];
+var KEY="";try{KEY=localStorage.getItem("mk")||""}catch(e){}
+var LEADS=[];
+var ST={new:"नई",contacted:"बात हुई",follow_up:"फॉलो-अप",won:"जीती",lost:"हारी"};
+var TP={unscored:"तय नहीं",hot:"गर्म",warm:"सामान्य",cold:"ठंडी"};
+var SV={fastag:"FASTag",gps:"GPS ट्रैकिंग",fuel_card:"फ्यूल कार्ड",insurance:"गाड़ी का बीमा",other:"जानकारी"};
+
+function $(id){return document.getElementById(id)}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+function call(payload,key){
+  function go(i){
+    return fetch(URLS[i],{method:"POST",headers:{"Content-Type":"application/json","x-admin-key":key},body:JSON.stringify(payload)})
+      .then(function(r){
+        if(r.status===404&&i+1<URLS.length)return go(i+1);
+        return r.json().then(function(j){return {status:r.status,j:j}});
+      })
+      .catch(function(e){if(i+1<URLS.length)return go(i+1);throw e});
+  }
+  return go(0);
+}
+
+function show(app){$("login").hidden=app;$("app").hidden=!app}
+
+function load(){
+  $("sum").textContent="लोड हो रहा है…";
+  return call({action:"list"},KEY).then(function(r){
+    if(r.status===401){logout(true);return}
+    if(!r.j||!r.j.ok){$("sum").textContent="लीड लोड नहीं हुईं। फिर से ताज़ा करें।";return}
+    LEADS=r.j.leads||[];render();
+  }).catch(function(){$("sum").textContent="नेटवर्क की समस्या। फिर से ताज़ा करें।"});
+}
+
+function ago(iso){
+  var d=new Date(iso);if(isNaN(d))return "";
+  return d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+}
+
+function opt(map,val){
+  var s=document.createElement("select");
+  Object.keys(map).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=map[k];if(k===val)o.selected=true;s.appendChild(o)});
+  return s;
+}
+
+function card(l){
+  var c=el("article","card s-"+(ST[l.status]?l.status:"new"));
+  var r1=el("div","row1");r1.appendChild(el("div","nm",l.name||"-"));r1.appendChild(el("div","when",ago(l.created_at)));c.appendChild(r1);
+  c.appendChild(el("div","ph",l.phone||""));
+  var meta=[SV[l.service_interest]||l.service_interest,l.city,l.vehicle_number].filter(Boolean).join(" • ");
+  if(meta)c.appendChild(el("p","meta",meta));
+  var src=[l.utm_source,l.utm_campaign].filter(Boolean).join(" / ");
+  if(src)c.appendChild(el("p","meta","स्रोत: "+src));
+  if(l.message)c.appendChild(el("div","msg",l.message));
+  var act=el("div","act");
+  var a1=el("a","call","📞 कॉल");a1.href="tel:+91"+l.phone;
+  var a2=el("a","wa","💬 WhatsApp");
+  var t="नमस्ते "+(l.name||"")+" जी, MAHADEV ENTERPRISE (भावनगर) से बोल रहा हूँ। आपने "+(SV[l.service_interest]||"जानकारी")+" के लिए जानकारी माँगी थी। बताइए, कैसे मदद करूँ?";
+  a2.href="https://wa.me/91"+l.phone+"?text="+encodeURIComponent(t);a2.target="_blank";a2.rel="noopener";
+  act.appendChild(a1);act.appendChild(a2);c.appendChild(act);
+  var f=el("div","f");
+  var s1=opt(ST,l.status||"new");s1.setAttribute("aria-label","स्थिति");
+  var s2=opt(TP,l.temperature||"unscored");s2.setAttribute("aria-label","गर्म या ठंडी");
+  var n=el("textarea");n.placeholder="नोट लिखें";n.value=l.owner_note||"";n.maxLength=1000;
+  f.appendChild(s1);f.appendChild(s2);f.appendChild(n);c.appendChild(f);
+  var sv=el("div","save");var b=el("button",null,"सेव करें");b.type="button";var m=el("span");m.setAttribute("role","status");
+  sv.appendChild(b);sv.appendChild(m);c.appendChild(sv);
+  b.addEventListener("click",function(){
+    b.disabled=true;m.className="";m.textContent="सेव हो रहा है…";
+    var body={action:"update",id:l.id,status:s1.value,temperature:s2.value,owner_note:n.value};
+    call(body,KEY).then(function(r){
+      if(r.status===401){logout(true);return}
+      if(r.j&&r.j.ok){l.status=s1.value;l.temperature=s2.value;l.owner_note=n.value;c.className="card s-"+l.status;m.className="ok";m.textContent="सेव हो गया ✓";renderSummary()}
+      else{m.className="er";m.textContent=(r.j&&r.j.error)||"सेव नहीं हुआ"}
+    }).catch(function(){m.className="er";m.textContent="नेटवर्क की समस्या"}).then(function(){b.disabled=false});
+  });
+  return c;
+}
+
+function renderSummary(){
+  var n={new:0,contacted:0,follow_up:0,won:0,lost:0};
+  LEADS.forEach(function(l){if(n[l.status]!=null)n[l.status]++});
+  $("sum").textContent="कुल "+LEADS.length+" • नई "+n.new+" • फॉलो-अप "+n.follow_up+" • जीती "+n.won;
+}
+
+function render(){
+  renderSummary();
+  var f=$("flt").value,box=$("list");box.textContent="";
+  var rows=LEADS.filter(function(l){return f==="all"||l.status===f});
+  if(!rows.length){box.appendChild(el("div","empty",LEADS.length?"इस छँटाई में कोई लीड नहीं है।":"अभी कोई लीड नहीं आई। वेबसाइट का लिंक शेयर करें।"));return}
+  rows.forEach(function(l){box.appendChild(card(l))});
+}
+
+function logout(expired){
+  KEY="";try{localStorage.removeItem("mk")}catch(e){}
+  show(false);$("pw").value="";$("lerr").textContent=expired?"पासवर्ड गलत है या बदल गया है। फिर से डालें।":"";
+}
+
+$("lform").addEventListener("submit",function(e){
+  e.preventDefault();
+  var k=$("pw").value;if(!k)return;
+  $("lbtn").disabled=true;$("lerr").textContent="जाँच रहे हैं…";
+  call({action:"list"},k).then(function(r){
+    if(r.status===401){$("lerr").textContent="पासवर्ड गलत है।";return}
+    if(!r.j||!r.j.ok){$("lerr").textContent="कुछ गड़बड़ हुई। थोड़ी देर बाद फिर कोशिश करें।";return}
+    KEY=k;try{localStorage.setItem("mk",k)}catch(e){}
+    $("lerr").textContent="";LEADS=r.j.leads||[];show(true);render();
+  }).catch(function(){$("lerr").textContent="नेटवर्क की समस्या। इंटरनेट जाँचें।"}).then(function(){$("lbtn").disabled=false});
+});
+$("flt").addEventListener("change",render);
+$("ref").addEventListener("click",load);
+$("out").addEventListener("click",function(){logout(false)});
+
+if(KEY){show(true);load()}else{show(false)}
+})();
+</script>
+</body>
+</html>
