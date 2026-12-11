@@ -44,6 +44,12 @@ main{padding:12px 12px 40px;max-width:640px;margin:0 auto}
 .save button{padding:9px 16px;border-radius:8px;border:0;background:var(--navy);color:#fff;font-weight:700}
 .save span{font-size:14px}
 .ok{color:var(--ok)}.er{color:var(--bad)}
+.srch{width:100%;margin-top:8px;padding:10px 12px;border-radius:8px;border:0;background:#fff;color:var(--tx)}
+.stat{font-size:13px;color:var(--mu);margin:0 0 10px;overflow-wrap:anywhere}
+.fu{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mu)}
+.fu input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:#fff}
+.due{color:var(--bad);font-weight:700}
+.tag{display:inline-block;font-size:12px;background:#e8f5ec;color:var(--ok);border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:600}
 .empty{text-align:center;color:var(--mu);padding:40px 16px}
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .box{width:100%;max-width:360px;background:#fff;border-radius:14px;padding:22px;border:1px solid var(--bd)}
@@ -74,6 +80,7 @@ main{padding:12px 12px 40px;max-width:640px;margin:0 auto}
     <div class="bar">
       <select id="flt" aria-label="छाँटें">
         <option value="all">सभी</option>
+        <option value="due">फॉलो-अप बाकी</option>
         <option value="new">नई</option>
         <option value="contacted">बात हुई</option>
         <option value="follow_up">फॉलो-अप</option>
@@ -81,10 +88,12 @@ main{padding:12px 12px 40px;max-width:640px;margin:0 auto}
         <option value="lost">हारी</option>
       </select>
       <button type="button" id="ref">ताज़ा करें</button>
+      <button type="button" id="csv" class="ghost">CSV</button>
       <button type="button" id="out" class="ghost">बाहर</button>
     </div>
+    <input id="q" class="srch" type="search" placeholder="नाम, नंबर, शहर या गाड़ी नंबर खोजें" aria-label="खोजें">
   </div>
-  <main id="list"></main>
+  <main id="list"><p class="stat" id="stat"></p><div id="rows"></div></main>
 </div>
 
 <script>
@@ -97,6 +106,10 @@ var TP={unscored:"तय नहीं",hot:"गर्म",warm:"सामान�
 var SV={fastag:"FASTag",gps:"GPS ट्रैकिंग",fuel_card:"फ्यूल कार्ड",insurance:"गाड़ी का बीमा",other:"जानकारी"};
 
 function $(id){return document.getElementById(id)}
+function dayIST(iso){var d=new Date(iso);if(isNaN(d))return "";return d.toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"})}
+function todayIST(){return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"})}
+function isOpen(l){return l.status!=="won"&&l.status!=="lost"}
+function isDue(l){return !!l.next_followup_at&&isOpen(l)&&dayIST(l.next_followup_at)<=todayIST()}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 
 function call(payload,key){
@@ -135,12 +148,14 @@ function opt(map,val){
 
 function card(l){
   var c=el("article","card s-"+(ST[l.status]?l.status:"new"));
-  var r1=el("div","row1");r1.appendChild(el("div","nm",l.name||"-"));r1.appendChild(el("div","when",ago(l.created_at)));c.appendChild(r1);
+  var nmWrap=null;
+  var r1=el("div","row1");var nm=el("div","nm",l.name||"-");if(l.city&&l.vehicle_number){nm.appendChild(el("span","tag","पूरी जानकारी"))}r1.appendChild(nm);r1.appendChild(el("div","when",ago(l.created_at)));c.appendChild(r1);
   c.appendChild(el("div","ph",l.phone||""));
   var meta=[SV[l.service_interest]||l.service_interest,l.city,l.vehicle_number].filter(Boolean).join(" • ");
   if(meta)c.appendChild(el("p","meta",meta));
   var src=[l.utm_source,l.utm_campaign].filter(Boolean).join(" / ");
   if(src)c.appendChild(el("p","meta","स्रोत: "+src));
+  if(l.next_followup_at){var fl=el("p","meta"+(isDue(l)?" due":""),"⏰ फॉलो-अप: "+dayIST(l.next_followup_at));fl.className="meta"+(isDue(l)?" due":"");c.appendChild(fl)}
   if(l.message)c.appendChild(el("div","msg",l.message));
   var act=el("div","act");
   var a1=el("a","call","📞 कॉल");a1.href="tel:+91"+l.phone;
@@ -152,15 +167,16 @@ function card(l){
   var s1=opt(ST,l.status||"new");s1.setAttribute("aria-label","स्थिति");
   var s2=opt(TP,l.temperature||"unscored");s2.setAttribute("aria-label","गर्म या ठंडी");
   var n=el("textarea");n.placeholder="नोट लिखें";n.value=l.owner_note||"";n.maxLength=1000;
-  f.appendChild(s1);f.appendChild(s2);f.appendChild(n);c.appendChild(f);
+  var fu=el("label","fu","फॉलो-अप तारीख");var di=document.createElement("input");di.type="date";di.value=l.next_followup_at?dayIST(l.next_followup_at):"";fu.appendChild(di);
+  f.appendChild(s1);f.appendChild(s2);f.appendChild(fu);f.appendChild(n);c.appendChild(f);
   var sv=el("div","save");var b=el("button",null,"सेव करें");b.type="button";var m=el("span");m.setAttribute("role","status");
   sv.appendChild(b);sv.appendChild(m);c.appendChild(sv);
   b.addEventListener("click",function(){
     b.disabled=true;m.className="";m.textContent="सेव हो रहा है…";
-    var body={action:"update",id:l.id,status:s1.value,temperature:s2.value,owner_note:n.value};
+    var body={action:"update",id:l.id,status:s1.value,temperature:s2.value,owner_note:n.value,next_followup:di.value};
     call(body,KEY).then(function(r){
       if(r.status===401){logout(true);return}
-      if(r.j&&r.j.ok){l.status=s1.value;l.temperature=s2.value;l.owner_note=n.value;c.className="card s-"+l.status;m.className="ok";m.textContent="सेव हो गया ✓";renderSummary()}
+      if(r.j&&r.j.ok){l.status=s1.value;l.temperature=s2.value;l.owner_note=n.value;l.next_followup_at=di.value?new Date(di.value+"T09:00:00+05:30").toISOString():null;c.className="card s-"+l.status;m.className="ok";m.textContent="सेव हो गया ✓";renderSummary()}
       else{m.className="er";m.textContent=(r.j&&r.j.error)||"सेव नहीं हुआ"}
     }).catch(function(){m.className="er";m.textContent="नेटवर्क की समस्या"}).then(function(){b.disabled=false});
   });
@@ -168,17 +184,47 @@ function card(l){
 }
 
 function renderSummary(){
-  var n={new:0,contacted:0,follow_up:0,won:0,lost:0};
-  LEADS.forEach(function(l){if(n[l.status]!=null)n[l.status]++});
-  $("sum").textContent="कुल "+LEADS.length+" • नई "+n.new+" • फॉलो-अप "+n.follow_up+" • जीती "+n.won;
+  var n={new:0,contacted:0,follow_up:0,won:0,lost:0},due=0,today=0,t=todayIST(),src={};
+  LEADS.forEach(function(l){
+    if(n[l.status]!=null)n[l.status]++;
+    if(isDue(l))due++;
+    if(dayIST(l.created_at)===t)today++;
+    var k=l.utm_source||"सीधे";src[k]=(src[k]||0)+1;
+  });
+  $("sum").textContent="कुल "+LEADS.length+" • आज की नई "+today+" • नई "+n.new+" • फॉलो-अप बाकी "+due+" • जीती "+n.won;
+  var parts=Object.keys(src).sort(function(a,b){return src[b]-src[a]}).slice(0,5).map(function(k){return k+" "+src[k]});
+  $("stat").textContent=parts.length?"स्रोत: "+parts.join(" • "):"";
+}
+
+function matches(l,q){
+  if(!q)return true;
+  return [l.name,l.phone,l.city,l.vehicle_number].filter(Boolean).join(" ").toLowerCase().indexOf(q)>-1;
 }
 
 function render(){
   renderSummary();
-  var f=$("flt").value,box=$("list");box.textContent="";
-  var rows=LEADS.filter(function(l){return f==="all"||l.status===f});
-  if(!rows.length){box.appendChild(el("div","empty",LEADS.length?"इस छँटाई में कोई लीड नहीं है।":"अभी कोई लीड नहीं आई। वेबसाइट का लिंक शेयर करें।"));return}
+  var f=$("flt").value,q=($("q").value||"").trim().toLowerCase(),box=$("rows");box.textContent="";
+  var rows=LEADS.filter(function(l){
+    var ok=f==="all"||(f==="due"?isDue(l):l.status===f);
+    return ok&&matches(l,q);
+  });
+  if(!rows.length){box.appendChild(el("div","empty",LEADS.length?"इस छँटाई या खोज में कोई लीड नहीं है।":"अभी कोई लीड नहीं आई। वेबसाइट का लिंक शेयर करें।"));return}
   rows.forEach(function(l){box.appendChild(card(l))});
+}
+
+function csvCell(v){
+  v=v==null?"":String(v);
+  if(/^[=+\-@\t\r]/.test(v))v="'"+v;
+  return '"'+v.replace(/"/g,'""')+'"';
+}
+function exportCsv(){
+  var cols=["created_at","name","phone","city","vehicle_number","service_interest","message","utm_source","utm_campaign","status","temperature","owner_note","next_followup_at"];
+  var lines=[cols.join(",")];
+  LEADS.forEach(function(l){lines.push(cols.map(function(k){return csvCell(l[k])}).join(","))});
+  var blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mahadev-leads-"+todayIST()+".csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
 }
 
 function logout(expired){
@@ -198,6 +244,8 @@ $("lform").addEventListener("submit",function(e){
   }).catch(function(){$("lerr").textContent="नेटवर्क की समस्या। इंटरनेट जाँचें।"}).then(function(){$("lbtn").disabled=false});
 });
 $("flt").addEventListener("change",render);
+$("q").addEventListener("input",render);
+$("csv").addEventListener("click",exportCsv);
 $("ref").addEventListener("click",load);
 $("out").addEventListener("click",function(){logout(false)});
 
