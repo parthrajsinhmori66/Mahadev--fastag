@@ -45,6 +45,7 @@ main{padding:12px 12px 40px;max-width:640px;margin:0 auto}
 .save span{font-size:14px}
 .ok{color:var(--ok)}.er{color:var(--bad)}
 .srch{width:100%;margin-top:8px;padding:10px 12px;border-radius:8px;border:0;background:#fff;color:var(--tx)}
+.tp{width:100%;margin:8px 0 0;padding:9px 10px;border-radius:8px;border:1px solid var(--bd);background:#fff}
 .stat{font-size:13px;color:var(--mu);margin:0 0 10px;overflow-wrap:anywhere}
 .fu{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mu)}
 .fu input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:#fff}
@@ -146,6 +147,36 @@ function opt(map,val){
   return s;
 }
 
+var TPL=[
+ ["intro","स्वागत संदेश"],
+ ["blacklist","FASTag ब्लैकलिस्ट मदद"],
+ ["kyc","FASTag KYC जानकारी"],
+ ["gps","GPS ट्रैकिंग"],
+ ["fuel","फ्यूल कार्ड"],
+ ["ins","गाड़ी का बीमा"],
+ ["docs","दस्तावेज़ माँगना"],
+ ["remind","फिर याद दिलाना"]
+];
+function tplText(k,l){
+  var n=(l.name||"").trim(),h="नमस्ते "+n+" जी, MAHADEV ENTERPRISE (भावनगर) से ";
+  if(k==="blacklist")return h+"बोल रहा हूँ। FASTag ब्लैकलिस्ट होने पर कारण अक्सर बैलेंस या KYC होता है। कृपया गाड़ी नंबर और FASTag जिस बैंक का है उसका नाम भेजिए। हम कारण जाँचने और सही रास्ता बताने में मदद करेंगे।";
+  if(k==="kyc")return h+"बोल रहा हूँ। FASTag KYC के लिए आमतौर पर गाड़ी की RC और मालिक का पहचान-पत्र माँगा जाता है। सटीक दस्तावेज़ जारीकर्ता के हिसाब से बदल सकते हैं। कृपया गाड़ी नंबर भेजिए, हम सही जानकारी बताएँगे।";
+  if(k==="gps")return h+"बोल रहा हूँ। आपने GPS ट्रैकिंग की जानकारी माँगी थी। यह सेवा हमारे पार्टनर के ज़रिए उपलब्ध कराई जाती है। कृपया गाड़ियों की संख्या और शहर बताइए, हम विकल्प समझाएँगे।";
+  if(k==="fuel")return h+"बोल रहा हूँ। आपने फ्यूल कार्ड की जानकारी माँगी थी। यह सेवा हमारे पार्टनर के ज़रिए उपलब्ध कराई जाती है। कृपया गाड़ियों की संख्या और महीने का अंदाज़ा बताइए, हम सही विकल्प बताएँगे।";
+  if(k==="ins")return h+"बोल रहा हूँ। आपने कमर्शियल गाड़ी के बीमा की जानकारी माँगी थी। यह सेवा बीमा पार्टनर के ज़रिए उपलब्ध कराई जाती है। कृपया गाड़ी नंबर और पुराने बीमे की आख़िरी तारीख बताइए।";
+  if(k==="docs")return h+"बोल रहा हूँ। काम आगे बढ़ाने के लिए कृपया गाड़ी की RC की फोटो और मालिक का पहचान-पत्र भेजिए।";
+  if(k==="remind")return h+"याद दिला रहा हूँ। आपकी पूछताछ पर बात बाकी है। आप कब बात कर सकते हैं?";
+  return h+"बोल रहा हूँ। आपने "+(SV[l.service_interest]||"जानकारी")+" के लिए जानकारी माँगी थी। बताइए, कैसे मदद करूँ?";
+}
+function tplDefault(l){
+  var m=(l.message||"").toLowerCase();
+  if(/black|ब्लैक|બ્લેક/.test(m))return "blacklist";
+  if(/kyc|केवाईसी/.test(m))return "kyc";
+  if(l.service_interest==="gps")return "gps";
+  if(l.service_interest==="fuel_card")return "fuel";
+  if(l.service_interest==="insurance")return "ins";
+  return "intro";
+}
 function card(l){
   var c=el("article","card s-"+(ST[l.status]?l.status:"new"));
   var nmWrap=null;
@@ -159,10 +190,13 @@ function card(l){
   if(l.message)c.appendChild(el("div","msg",l.message));
   var act=el("div","act");
   var a1=el("a","call","📞 कॉल");a1.href="tel:+91"+l.phone;
-  var a2=el("a","wa","💬 WhatsApp");
-  var t="नमस्ते "+(l.name||"")+" जी, MAHADEV ENTERPRISE (भावनगर) से बोल रहा हूँ। आपने "+(SV[l.service_interest]||"जानकारी")+" के लिए जानकारी माँगी थी। बताइए, कैसे मदद करूँ?";
-  a2.href="https://wa.me/91"+l.phone+"?text="+encodeURIComponent(t);a2.target="_blank";a2.rel="noopener";
-  act.appendChild(a1);act.appendChild(a2);c.appendChild(act);
+  var a2=el("a","wa","💬 WhatsApp");a2.target="_blank";a2.rel="noopener";
+  var ts=document.createElement("select");ts.className="tp";ts.setAttribute("aria-label","WhatsApp संदेश चुनें");
+  TPL.forEach(function(x){var o=document.createElement("option");o.value=x[0];o.textContent="संदेश: "+x[1];ts.appendChild(o)});
+  ts.value=tplDefault(l);
+  function setWa(){a2.href="https://wa.me/91"+l.phone+"?text="+encodeURIComponent(tplText(ts.value,l))}
+  setWa();ts.addEventListener("change",setWa);
+  act.appendChild(a1);act.appendChild(a2);c.appendChild(ts);c.appendChild(act);
   var f=el("div","f");
   var s1=opt(ST,l.status||"new");s1.setAttribute("aria-label","स्थिति");
   var s2=opt(TP,l.temperature||"unscored");s2.setAttribute("aria-label","गर्म या ठंडी");
