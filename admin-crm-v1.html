@@ -1,1 +1,138 @@
-SELECT * FROM public.lead_events;
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MAHADEV ENTERPRISE — Sales CRM</title>
+<style>
+:root{--navy:#0b2a55;--gold:#f59e0b;--bg:#eef1f6;--ink:#14213d;--muted:#64748b;--line:#d8deea;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Noto Sans Gujarati",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:var(--navy);color:white;padding:15px;position:sticky;top:0;z-index:2}header h1{font-size:19px;margin:0}header p{font-size:13px;margin:3px 0 0;color:#dbeafe}
+main{max-width:760px;margin:auto;padding:13px}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}.loginbox,.panel,.lead{background:white;border:1px solid var(--line);border-radius:13px;padding:16px}.loginbox{width:100%;max-width:390px}.loginbox h2{margin:0 0 8px}.loginbox input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:white;font-weight:700}.gold{background:var(--gold);color:#211500}.mutedbtn{background:white;color:var(--navy);border:1px solid var(--line)}
+#err{color:var(--red);min-height:20px;font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar input{flex:1;min-width:180px}.toolbar input,.toolbar select{padding:10px;border:1px solid var(--line);border-radius:8px;background:white}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.stat{background:white;border:1px solid var(--line);border-radius:11px;padding:12px}.stat b{display:block;font-size:25px;color:var(--navy)}.stat span{font-size:13px;color:var(--muted)}
+.lead{margin:10px 0;border-left:5px solid var(--gold)}.lead.contacted,.lead.follow_up{border-left-color:#2563eb}.lead.won{border-left-color:var(--green)}.lead.lost{border-left-color:#94a3b8}
+.name{font-size:18px;font-weight:750}.meta{font-size:13px;color:var(--muted);margin:3px 0}.msg{background:#f5f7fb;border-radius:8px;padding:9px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.actions{display:flex;gap:8px;margin:9px 0}.actions a{flex:1;text-align:center;padding:10px;border-radius:8px;color:white;text-decoration:none;font-weight:700;background:var(--navy)}.actions a:last-child{background:#168b49}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fields select,.fields input,.fields textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:white}.fields textarea{grid-column:1/-1;min-height:65px}
+.savebar{display:flex;align-items:center;gap:10px;margin-top:9px}.savebar small{color:var(--green)}.empty{text-align:center;padding:35px;color:var(--muted)}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<section id="login">
+ <form class="loginbox" id="loginForm">
+  <h2>MAHADEV ENTERPRISE</h2><p>Owner Sales CRM — Login</p>
+  <input id="password" type="password" autocomplete="current-password" placeholder="Admin password" required>
+  <button class="btn gold" id="loginBtn" type="submit" style="width:100%">Login</button><p id="err"></p>
+ </form>
+</section>
+<section id="app" hidden>
+ <header><h1>MAHADEV ENTERPRISE — SALES CRM</h1><p id="summary">Loading leads…</p></header>
+ <main>
+  <div class="stats">
+   <div class="stat"><b id="total">0</b><span>Total Leads</span></div>
+   <div class="stat"><b id="newCount">0</b><span>New Leads</span></div>
+   <div class="stat"><b id="dueCount">0</b><span>Follow-ups Due</span></div>
+   <div class="stat"><b id="wonCount">0</b><span>Won Deals</span></div>
+  </div>
+  <div class="toolbar">
+   <input id="search" type="search" placeholder="Search name, phone, city, vehicle">
+   <select id="filter"><option value="all">All Leads</option><option value="due">Follow-up Due</option><option value="new">New</option><option value="contacted">Contacted</option><option value="follow_up">Follow-up</option><option value="won">Won</option><option value="lost">Lost</option></select>
+   <button class="btn" id="refresh">Refresh</button><button class="btn mutedbtn" id="export">Export CSV</button><button class="btn mutedbtn" id="logout">Logout</button>
+  </div>
+  <div id="leadList"></div>
+ </main>
+</section>
+<script>
+(function(){
+"use strict";
+const API="https://hmzijenygvjqdyxjuwkr.supabase.co/functions/v1/leads-admin";
+const API_ALT="https://hmzijenygvjqdyxjuwkr.supabase.co/functions/v1/LEADS-ADMIN";
+const STATUS={new:"New",contacted:"Contacted",follow_up:"Follow-up",won:"Won",lost:"Lost"};
+const TEMP={unscored:"Unscored",hot:"Hot",warm:"Warm",cold:"Cold"};
+const SERVICE={fastag:"FASTag",gps:"GPS Tracking",fuel_card:"Smart Fuel Card",insurance:"Vehicle Insurance",other:"Other"};
+let key="",leads=[];
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
+const day=v=>{if(!v)return"";const d=new Date(v);return isNaN(d)?"":d.toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"})};
+const due=l=>!!l.next_followup_at&&l.status!=="won"&&l.status!=="lost"&&day(l.next_followup_at)<=today();
+async function request(payload,secret){
+ let response;
+ for(const url of [API,API_ALT]){
+  try{response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-admin-key":secret},body:JSON.stringify(payload)});if(response.status===404)continue;break}catch(e){if(url===API_ALT)throw e}
+ }
+ let data={};try{data=await response.json()}catch(e){}
+ return {status:response.status,data};
+}
+function showApp(on){$("login").hidden=on;$("app").hidden=!on}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateStats(){
+ const count=s=>leads.filter(l=>l.status===s).length,late=leads.filter(due).length;
+ $("total").textContent=leads.length;$("newCount").textContent=count("new");$("dueCount").textContent=late;$("wonCount").textContent=count("won");
+ $("summary").textContent=`${leads.length} total • ${count("new")} new • ${late} follow-ups due • ${count("won")} won`;
+}
+async function load(){
+ $("summary").textContent="Loading leads…";
+ try{const r=await request({action:"list"},key);if(r.status===401){logout();$("err").textContent="Session expired. Login again.";return}
+ if(!r.data?.ok)throw Error(r.data?.error||"Could not load leads");
+ leads=Array.isArray(r.data.leads)?r.data.leads:[];render();
+ }catch(e){$("summary").textContent="Load failed: "+e.message}
+}
+function render(){
+ updateStats();const q=$("search").value.trim().toLowerCase(),f=$("filter").value,box=$("leadList");box.innerHTML="";
+ const rows=leads.filter(l=>(f==="all"||(f==="due"?due(l):l.status===f))&&[l.name,l.phone,l.city,l.vehicle_number,l.service_interest].filter(Boolean).join(" ").toLowerCase().includes(q));
+ if(!rows.length){box.innerHTML='<div class="empty">No matching leads.</div>';return}
+ rows.forEach(l=>{
+  const card=document.createElement("article");card.className="lead "+(l.status||"new");
+  const phone=String(l.phone||"").replace(/\D/g,"");
+  card.innerHTML=`<div class="name">${safe(l.name||"Unnamed lead")}</div>
+  <div class="meta">${safe(l.phone||"")} • ${safe(SERVICE[l.service_interest]||l.service_interest||"")}</div>
+  <div class="meta">${safe(l.city||"")} ${l.vehicle_number?"• "+safe(l.vehicle_number):""}</div>
+  <div class="meta">Created: ${safe(l.created_at?new Date(l.created_at).toLocaleString("en-IN"):"")}</div>
+  ${l.next_followup_at?`<div class="meta" style="color:${due(l)?"#b91c1c":"#64748b"}">Follow-up: ${safe(day(l.next_followup_at))}</div>`:""}
+  ${l.message?`<div class="msg">${safe(l.message)}</div>`:""}
+  <div class="actions"><a href="tel:${safe(phone)}">Call</a><a target="_blank" rel="noopener" href="https://wa.me/91${safe(phone)}?text=${encodeURIComponent("નમસ્તે "+(l.name||"જી")+", MAHADEV ENTERPRISE તરફથી સંપર્ક કરી રહ્યા છીએ. તમારી પૂછપરછ અંગે મદદ કરી શકીએ છીએ.")}">WhatsApp</a></div>
+  <div class="fields">
+   <select class="status">${Object.entries(STATUS).map(([v,t])=>`<option value="${v}" ${l.status===v?"selected":""}>${t}</option>`).join("")}</select>
+   <select class="temp">${Object.entries(TEMP).map(([v,t])=>`<option value="${v}" ${l.temperature===v?"selected":""}>${t}</option>`).join("")}</select>
+   <label class="meta">Next follow-up<input class="follow" type="date" value="${safe(day(l.next_followup_at))}"></label>
+   <textarea class="note" maxlength="1000" placeholder="Owner note">${safe(l.owner_note||"")}</textarea>
+  </div>
+  <div class="savebar"><button class="btn save">Save update</button><small role="status"></small></div>`;
+  const save=card.querySelector(".save"),status=card.querySelector(".status"),temp=card.querySelector(".temp"),follow=card.querySelector(".follow"),note=card.querySelector(".note"),msg=card.querySelector("small");
+  save.addEventListener("click",async()=>{
+   save.disabled=true;msg.textContent="Saving…";
+   try{const body={action:"update",id:l.id,status:status.value,temperature:temp.value,owner_note:note.value,next_followup:follow.value};
+    const r=await request(body,key);if(r.status===401){logout();throw Error("Session expired")}
+    if(!r.data?.ok)throw Error(r.data?.error||"Update failed");
+    l.status=status.value;l.temperature=temp.value;l.owner_note=note.value;l.next_followup_at=follow.value?new Date(follow.value+"T09:00:00+05:30").toISOString():null;
+    msg.textContent="Saved ✓";updateStats();card.className="lead "+l.status;
+   }catch(e){msg.textContent=e.message}finally{save.disabled=false}
+  });
+  box.appendChild(card);
+ });
+}
+function logout(){key="";try{localStorage.removeItem("mk")}catch(e){}showApp(false);$("password").value=""}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const candidate=$("password").value;if(!candidate)return;
+ $("loginBtn").disabled=true;$("err").textContent="Checking…";
+ try{const r=await request({action:"list"},candidate);if(r.status===401||!r.data?.ok)throw Error("Login failed. Check admin password.");
+ key=candidate;try{localStorage.setItem("mk",key)}catch(e){}
+ leads=Array.isArray(r.data.leads)?r.data.leads:[];showApp(true);render();$("err").textContent="";
+ }catch(e){$("err").textContent=e.message}finally{$("loginBtn").disabled=false}
+});
+$("refresh").addEventListener("click",load);$("search").addEventListener("input",render);$("filter").addEventListener("change",render);$("logout").addEventListener("click",logout);
+$("export").addEventListener("click",()=>{
+ const cols=["created_at","name","phone","city","vehicle_number","service_interest","message","utm_source","utm_campaign","status","temperature","owner_note","next_followup_at"];
+ const cell=v=>{v=String(v??"");if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+ const csv=[cols.join(","),...leads.map(l=>cols.map(k=>cell(l[k])).join(","))].join("\r\n");
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.href=u;a.download="mahadev-crm-"+today()+".csv";a.click();URL.revokeObjectURL(u);
+});
+try{const saved=localStorage.getItem("mk");if(saved){key=saved;showApp(true);load()}}catch(e){}
+})();
+</script>
+</body></html>
