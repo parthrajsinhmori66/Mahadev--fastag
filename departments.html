@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAHADEV AI - Departments</title>
+<style>
+:root{--navy:#0b2a55;--gold:#f59e0b;--bg:#eef1f6;--ink:#14213d;--muted:#64748b;--line:#d8deea;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Noto Sans Gujarati",sans-serif}
+header{background:var(--navy);color:white;padding:20px}
+header h1{margin:0;font-size:21px}
+header p{margin:5px 0;color:#dbeafe}
+main{max-width:950px;margin:auto;padding:14px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{font-size:27px;font-weight:800;color:var(--navy)}
+.muted{color:var(--muted);font-size:13px}
+.dept{border:1px solid var(--line);border-radius:11px;padding:13px;background:white}
+.dept h3{margin:0 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;margin:5px 0 12px;background:white}
+textarea{min-height:70px}
+label{font-weight:650}
+button{padding:10px 14px;border:0;border-radius:8px;background:var(--navy);color:white;font:inherit;font-weight:700;margin:3px}
+.gold{background:var(--gold);color:#211500}
+.green{background:var(--green)}
+.red{background:var(--red)}
+.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#e2e8f0;font-size:12px}
+.notice{background:#fff7e6;border-left:4px solid var(--gold);padding:12px;border-radius:8px;font-size:13px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:450px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MAHADEV ENTERPRISE</h1>
+<p>🏢 AI DEPARTMENT MANAGEMENT CENTER</p>
+<p>Owner / CEO — Final Authority</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>📊 Department Overview</h2>
+<div class="grid">
+<div><div class="stat" id="total">8</div><span class="muted">Total Departments</span></div>
+<div><div class="stat" id="active">0</div><span class="muted">Active Departments</span></div>
+<div><div class="stat" id="issues">0</div><span class="muted">Reported Issues</span></div>
+<div><div class="stat" id="reports">0</div><span class="muted">Department Reports</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2>🏢 All Departments</h2>
+<div id="departments" class="grid"></div>
+</section>
+
+<section class="card">
+<h2>📝 Department Manager / Responsibility</h2>
+
+<label>Department</label>
+<select id="department">
+<option>Sales</option>
+<option>Marketing</option>
+<option>Operations</option>
+<option>Accounts</option>
+<option>HR</option>
+<option>Customer Support</option>
+<option>FASTag Support</option>
+<option>Research & Analyst</option>
+</select>
+
+<label>Department Manager</label>
+<input id="manager" placeholder="Manager Name / AI Agent Role">
+
+<label>Department Objective</label>
+<textarea id="objective" placeholder="વિભાગનું મુખ્ય લક્ષ્ય લખો..."></textarea>
+
+<label>Team Members</label>
+<textarea id="members" placeholder="Agent Names અથવા Roles"></textarea>
+
+<label>Department Status</label>
+<select id="status">
+<option>Active</option>
+<option>Planning</option>
+<option>Paused</option>
+<option>Needs Attention</option>
+</select>
+
+<label>Monthly Budget (₹) — Optional</label>
+<input id="budget" type="number" min="0" placeholder="ઉદાહરણ: 5000">
+
+<button class="gold" onclick="saveDepartment()">Save Department Details</button>
+</section>
+
+<section class="card">
+<h2>📈 Department Reports</h2>
+<div id="reportList"><p class="muted">હજુ કોઈ રિપોર્ટ નથી.</p></div>
+</section>
+
+<section class="card">
+<h2>🚨 Department Issue / Alert</h2>
+
+<label>Department</label>
+<select id="issueDepartment">
+<option>Sales</option><option>Marketing</option>
+<option>Operations</option><option>Accounts</option>
+<option>HR</option><option>Customer Support</option>
+<option>FASTag Support</option><option>Research & Analyst</option>
+</select>
+
+<label>Problem Description</label>
+<textarea id="issueText" placeholder="સમસ્યા અથવા Error લખો..."></textarea>
+
+<label>Priority</label>
+<select id="issuePriority">
+<option>Normal</option><option>High</option><option>Urgent</option>
+</select>
+
+<button class="red" onclick="addIssue()">Report Issue</button>
+<div id="issueList"></div>
+</section>
+
+<section class="card">
+<h2>📤 CEO Daily Department Report</h2>
+<label>Department</label>
+<select id="reportDepartment">
+<option>Sales</option><option>Marketing</option>
+<option>Operations</option><option>Accounts</option>
+<option>HR</option><option>Customer Support</option>
+<option>FASTag Support</option><option>Research & Analyst</option>
+</select>
+<label>Work Completed</label>
+<textarea id="work" placeholder="આજે શું કામ પૂરું થયું?"></textarea>
+<label>Pending Work</label>
+<textarea id="pending" placeholder="કયું કામ બાકી છે?"></textarea>
+<label>Next Action</label>
+<textarea id="next" placeholder="આગળ શું કરવાનું છે?"></textarea>
+<button class="gold" onclick="addReport()">Submit Report</button>
+</section>
+
+<section class="card">
+<h2>🔐 CEO Control Policy</h2>
+<div class="notice">
+Owner / CEO અંતિમ નિર્ણય લેશે. Department Managers નિયમિત કામ સંભાળી શકે છે. Financial Transactions, Customer Commitments, Data Deletion અને Security Changes માટે CEO ની મંજૂરી ફરજિયાત રહેશે.
+</div>
+</section>
+
+<footer>MAHADEV ENTERPRISE • DEPARTMENT CONTROL • V1.0</footer>
+</main>
+
+<script>
+const KEY="mahadev_departments_v1";
+const ISSUE_KEY="mahadev_department_issues_v1";
+const REPORT_KEY="mahadev_department_reports_v1";
+
+const names=[
+["Sales","📈","Leads, Sales, Customer Conversion"],
+["Marketing","📢","Social Media, Campaigns, Branding"],
+["Operations","🚚","Daily Business and Service Operations"],
+["Accounts","💰","Income, Expenses, Commission Reports"],
+["HR","👥","Team, Agent and Work Management"],
+["Customer Support","☎️","Customer Queries and Complaints"],
+["FASTag Support","🚛","FASTag Orders and Technical Support"],
+["Research & Analyst","🔎","Market Research and Business Analysis"]
+];
+
+let data=JSON.parse(localStorage.getItem(KEY)||"{}");
+let issues=JSON.parse(localStorage.getItem(ISSUE_KEY)||"[]");
+let reports=JSON.parse(localStorage.getItem(REPORT_KEY)||"[]");
+
+function esc(v){
+return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function render(){
+const active=names.filter(n=>(data[n[0]]||{}).status==="Active").length;
+document.getElementById("total").textContent=names.length;
+document.getElementById("active").textContent=active;
+document.getElementById("issues").textContent=issues.filter(x=>!x.resolved).length;
+document.getElementById("reports").textContent=reports.length;
+
+document.getElementById("departments").innerHTML=names.map(n=>{
+const d=data[n[0]]||{};
+return `<div class="dept">
+<div class="row"><h3>${n[1]} ${n[0]}</h3><span class="tag">${esc(d.status||"Not Set")}</span></div>
+<p class="muted">${n[2]}</p>
+<p><b>Manager:</b> ${esc(d.manager||"Not Assigned")}</p>
+<p><b>Members:</b> ${esc(d.members||"Not Assigned")}</p>
+<p><b>Objective:</b> ${esc(d.objective||"Not Set")}</p>
+</div>`;
+}).join("");
+
+document.getElementById("reportList").innerHTML=reports.length?
+reports.slice().reverse().map(r=>`<div class="dept">
+<b>${esc(r.department)}</b><p class="muted">${esc(r.date)}</p>
+<p><b>Completed:</b> ${esc(r.work)}</p>
+<p><b>Pending:</b> ${esc(r.pending)}</p>
+<p><b>Next:</b> ${esc(r.next)}</p>
+</div>`).join(""):"<p class='muted'>હજુ કોઈ રિપોર્ટ નથી.</p>";
+
+document.getElementById("issueList").innerHTML=issues.length?
+issues.slice().reverse().map(i=>`<div class="dept">
+<b>🚨 ${esc(i.department)} — ${esc(i.priority)}</b>
+<p>${esc(i.text)}</p><p class="muted">${esc(i.date)} • ${i.resolved?"Resolved":"Open"}</p>
+${!i.resolved?`<button class="green" onclick="resolveIssue(${i.id})">Mark Resolved</button>`:""}
+</div>`).join(""):"<p class='muted'>કોઈ Issue નથી.</p>";
+}
+
+function saveDepartment(){
+const d=document.getElementById("department").value;
+data[d]={
+manager:document.getElementById("manager").value,
+objective:document.getElementById("objective").value,
+members:document.getElementById("members").value,
+status:document.getElementById("status").value,
+budget:document.getElementById("budget").value
+};
+localStorage.setItem(KEY,JSON.stringify(data));
+alert("Department details આ Browser માં સાચવાઈ.");
+render();
+}
+
+function addIssue(){
+const text=document.getElementById("issueText").value.trim();
+if(!text){alert("Problem Description લખો.");return}
+issues.push({
+id:Date.now(),
+department:document.getElementById("issueDepartment").value,
+text,
+priority:document.getElementById("issuePriority").value,
+date:new Date().toLocaleString("en-IN"),
+resolved:false
+});
+localStorage.setItem(ISSUE_KEY,JSON.stringify(issues));
+document.getElementById("issueText").value="";
+render();
+}
+
+function resolveIssue(id){
+const i=issues.find(x=>x.id===id);
+if(i)i.resolved=true;
+localStorage.setItem(ISSUE_KEY,JSON.stringify(issues));
+render();
+}
+
+function addReport(){
+const work=document.getElementById("work").value.trim();
+if(!work){alert("Work Completed લખો.");return}
+reports.push({
+id:Date.now(),
+department:document.getElementById("reportDepartment").value,
+work,
+pending:document.getElementById("pending").value,
+next:document.getElementById("next").value,
+date:new Date().toLocaleString("en-IN")
+});
+localStorage.setItem(REPORT_KEY,JSON.stringify(reports));
+document.getElementById("work").value="";
+document.getElementById("pending").value="";
+document.getElementById("next").value="";
+render();
+alert("Department report સાચવાયો.");
+}
+
+document.getElementById("department").addEventListener("change",()=>{
+const d=data[document.getElementById("department").value]||{};
+document.getElementById("manager").value=d.manager||"";
+document.getElementById("objective").value=d.objective||"";
+document.getElementById("members").value=d.members||"";
+document.getElementById("status").value=d.status||"Active";
+document.getElementById("budget").value=d.budget||"";
+});
+
+render();
+</script>
+</body>
+</html>
