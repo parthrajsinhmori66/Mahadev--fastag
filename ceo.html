@@ -21,7 +21,7 @@ h3{margin:0 0 12px}
 input,select,textarea,button{font:inherit}
 input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin:6px 0 12px;background:white}
 textarea{min-height:75px}
-button{border:0;border-radius:9px;padding:12px 16px;background:var(--navy);color:white;font-weight:700;margin:4px 3px 4px 0}
+button,.navlink{border:0;border-radius:9px;padding:12px 16px;background:var(--navy);color:white;font-weight:700;margin:4px 3px 4px 0;text-decoration:none;display:block;text-align:center}
 .gold{background:var(--gold);color:#231600}
 .green{background:var(--green)}
 .red{background:var(--red)}
@@ -30,7 +30,10 @@ button{border:0;border-radius:9px;padding:12px 16px;background:var(--navy);color
 .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
 #chatlog{max-height:180px;overflow:auto;background:#f8fafc;padding:10px;border-radius:8px}
 footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
-@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.navgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.navlink{margin:0;background:#e8eef8;color:var(--navy);border:1px solid #cbd5e1}
+.navlink:active{background:var(--gold)}
+@media(max-width:420px){.grid,.navgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -41,6 +44,24 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 </header>
 
 <main>
+
+<section class="card">
+<h3>🏢 MAHADEV MAIN CONTROL CENTER</h3>
+<p class="small">બધા વિભાગો એક જ જગ્યાએથી ખોલો.</p>
+<div class="navgrid">
+<a class="navlink" href="chief-manager.html">🤖 Chief Manager</a>
+<a class="navlink" href="departments.html">🏢 Departments</a>
+<a class="navlink" href="agents.html">👥 AI Agents</a>
+<a class="navlink" href="tasks.html">📋 Tasks Center</a>
+<a class="navlink" href="reports.html">📊 Reports Center</a>
+<a class="navlink" href="approvals.html">🔐 Approval Center</a>
+<a class="navlink" href="ai-chat.html">💬 AI Chat</a>
+<a class="navlink" href="voice.html">🎙️ Voice Center</a>
+<a class="navlink" href="settings.html">⚙️ Settings</a>
+<a class="navlink" href="index.html">🌐 Main Website</a>
+</div>
+</section>
+
 <div class="grid">
 <div class="card"><div class="stat" id="total">0</div><div class="small">Total Tasks</div></div>
 <div class="card"><div class="stat" id="pending">0</div><div class="small">Pending Tasks</div></div>
@@ -105,7 +126,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
 <button onclick="sendChat()">Send</button>
 </section>
 
-<footer>MAHADEV ENTERPRISE • CEO CONTROL • Version 1.0</footer>
+<footer>MAHADEV ENTERPRISE • CEO CONTROL • Version 1.1</footer>
 </main>
 
 <script>
@@ -122,11 +143,11 @@ function addTask(){
  tasks.push({
  id:Date.now(),
  name,
- department:department.value,
- priority:priority.value,
+ department:document.getElementById("department").value,
+ priority:document.getElementById("priority").value,
  deadline:document.getElementById("deadline").value,
  status:"Pending",
- approval:needsApproval.value==="yes"?"Waiting":"Not Required",
+ approval:document.getElementById("needsApproval").value==="yes"?"Waiting":"Not Required",
  report:""
  });
  document.getElementById("taskName").value="";
@@ -186,12 +207,12 @@ function render(){
  <button class="red" onclick="reject(${t.id})">Reject</button></div>`).join(""):"<p class='small'>હાલ કોઈ Approval નથી.</p>";
 }
 function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function speak(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){alert("આ Browser માં Voice Recognition ઉપલબ્ધ નથી.");return}
- const r=new SR();r.lang="gu-IN";r.onresult=e=>voiceText.value=e.results[0][0].transcript;r.start();
+ const r=new SR();r.lang="gu-IN";r.onresult=e=>document.getElementById("voiceText").value=e.results[0][0].transcript;r.start();
 }
 function sendChat(){
  const box=document.getElementById("chatInput");
