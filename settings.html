@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAHADEV AI | Security & Settings</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d32;--line:#293550;--text:#edf2ff;--muted:#9ba9c4;--gold:#f5bd55;--green:#36c98b;--red:#ff7373}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:20px;background:#111a2d;border-bottom:1px solid var(--line)}
+h1{margin:0;color:var(--gold);font-size:23px}
+header p{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#10182a}
+nav a{white-space:nowrap;text-decoration:none;color:#dce6ff;background:#202b43;padding:9px 12px;border-radius:8px;font-size:13px}
+main{max-width:1000px;margin:auto;padding:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;color:var(--gold);margin:0 0 14px}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0c1426;color:white;font-size:14px}
+textarea{min-height:75px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:8px;padding:11px 14px;background:var(--gold);font-weight:bold;cursor:pointer;margin:7px 5px 0 0}
+.secondary{background:#293954;color:white}
+.danger{background:#702e3c;color:white}
+.success{background:#174d3b;color:#caffdf}
+.rule{padding:13px;border-bottom:1px solid var(--line)}
+.rule:last-child{border:0}
+.rule b{display:block;margin-bottom:5px}
+.muted{font-size:12px;color:var(--muted);line-height:1.7}
+.warning{background:#402b20;border:1px solid #8c6133;padding:12px;border-radius:9px;color:#ffe0ad;font-size:12px;line-height:1.7}
+.badge{display:inline-block;background:#293954;padding:5px 9px;border-radius:20px;font-size:11px}
+@media(max-width:600px){main{padding:10px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>MAHADEV AI — SECURITY CENTER</h1>
+<p>Owner Authority • Agent Permissions • Data Protection</p>
+</header>
+<nav>
+<a href="ceo.html">CEO Dashboard</a>
+<a href="chief-manager.html">Chief Manager</a>
+<a href="agents.html">Agents</a>
+<a href="departments.html">Departments</a>
+<a href="tasks.html">Tasks</a>
+<a href="reports.html">Reports</a>
+<a href="approvals.html">Approvals</a>
+<a href="ai-chat.html">AI Chat</a>
+<a href="voice.html">Voice</a>
+<a href="settings.html">Settings</a>
+</nav>
+<main>
+
+<section class="panel">
+<h2>CEO / Owner Profile</h2>
+<div class="grid">
+<div>
+<label>Company Name</label>
+<input id="company" value="MAHADEV ENTERPRISE">
+</div>
+<div>
+<label>Owner / CEO</label>
+<input id="owner" value="Parthrajsinh Mori">
+</div>
+<div>
+<label>Business Location</label>
+<input id="location" value="Bhavnagar, Gujarat, India">
+</div>
+<div>
+<label>Business Region</label>
+<input id="region" value="Gujarat">
+</div>
+</div>
+<button onclick="saveProfile()">Save Profile</button>
+</section>
+
+<section class="panel">
+<h2>AI Authority & Permission Rules</h2>
+<div class="warning">
+CEO is the final authority. AI agents are assistants, not company owners. Local settings on this page are preferences only until server-side enforcement is connected.
+</div>
+
+<div class="rule">
+<b>Routine Research & Internal Reports</b>
+<span class="muted">Agents may research, draft and prepare internal reports within their assigned access.</span>
+</div>
+<div class="rule">
+<b>Customer Communication</b>
+<span class="muted">Agents may prepare messages. Sending sensitive commitments or special offers requires approval.</span>
+</div>
+<div class="rule">
+<b>Payments & Financial Transactions</b>
+<span class="muted">Always require CEO approval. AI must never independently transfer money or make payments.</span>
+</div>
+<div class="rule">
+<b>Data Deletion & Security Changes</b>
+<span class="muted">Require CEO approval and a secure server-side authorization check.</span>
+</div>
+<div class="rule">
+<b>Contracts & Legal Commitments</b>
+<span class="muted">Require explicit CEO approval before any commitment.</span>
+</div>
+</section>
+
+<section class="panel">
+<h2>Agent Permission Settings</h2>
+<label>Select Agent Role</label>
+<select id="agent">
+<option>Chief AI Manager</option>
+<option>Research Agent</option>
+<option>Sales Agent</option>
+<option>Marketing Agent</option>
+<option>Lead Generation Agent</option>
+<option>Customer Support Agent</option>
+<option>FASTag Support Agent</option>
+<option>Operations Agent</option>
+<option>Accounts Analyst</option>
+<option>HR Assistant</option>
+</select>
+<label>Permission Level</label>
+<select id="permission">
+<option value="Read Only">Read Only — View permitted information</option>
+<option value="Draft Only">Draft Only — Prepare work for review</option>
+<option value="Routine Tasks">Routine Tasks — Execute approved routine tasks</option>
+<option value="Approval Required">Approval Required — Ask CEO before action</option>
+</select>
+<label>Additional Restrictions</label>
+<textarea id="restriction" placeholder="Write restrictions for this agent..."></textarea>
+<button onclick="savePermission()">Save Agent Permission</button>
+<div id="permissionList"></div>
+</section>
+
+<section class="panel">
+<h2>Financial Approval Limits</h2>
+<p class="muted">The following are local policy settings. They do not authorize or block real transactions until backend enforcement is built.</p>
+<label>Financial Approval Policy</label>
+<select id="financialPolicy">
+<option value="all">CEO approval for every financial action</option>
+<option value="all_external">CEO approval for every external payment or commitment</option>
+</select>
+<label>Maximum routine expense limit (₹)</label>
+<input id="expenseLimit" type="number" min="0" max="1000000" value="0">
+<button onclick="saveFinancial()">Save Financial Policy</button>
+</section>
+
+<section class="panel">
+<h2>Data & Privacy Protection</h2>
+<label><input type="checkbox" id="protect" checked style="width:auto"> Protect customer personal data</label>
+<label><input type="checkbox" id="noSecrets" checked style="width:auto"> Never store passwords, OTPs or API keys in browser storage</label>
+<label><input type="checkbox" id="approvalGate" checked style="width:auto"> Require CEO approval for sensitive actions</label>
+<button onclick="savePrivacy()">Save Privacy Rules</button>
+</section>
+
+<section class="panel">
+<h2>Emergency Control</h2>
+<div class="warning">
+Emergency Pause is a local control indicator only. It does not stop remote agents or backend processes yet. Real emergency shutdown must be enforced on the server.
+</div>
+<p>Current local status: <span class="badge" id="systemStatus">ACTIVE</span></p>
+<button class="danger" onclick="emergencyPause()">Emergency Pause</button>
+<button class="success" onclick="resumeSystem()">Resume Local Interface</button>
+</section>
+
+<section class="panel">
+<h2>System Configuration</h2>
+<label>Preferred Language</label>
+<select id="language">
+<option value="gu">Gujarati</option>
+<option value="hi">Hindi</option>
+<option value="en">English</option>
+</select>
+<label>Company Working Region</label>
+<select id="workRegion">
+<option>Gujarat</option>
+<option>India</option>
+<option>International</option>
+</select>
+<button onclick="saveGeneral()">Save System Settings</button>
+<button class="secondary" onclick="exportSettings()">Export Local Settings Backup</button>
+<p class="muted">This page stores configuration in this browser only. Do not enter API keys, passwords, OTPs, banking credentials or Supabase secret keys here.</p>
+</section>
+
+</main>
+<script>
+const KEYS={
+ profile:"mahadev_owner_profile_v1",
+ permissions:"mahadev_agent_permissions_v1",
+ finance:"mahadev_financial_policy_v1",
+ privacy:"mahadev_privacy_settings_v1",
+ general:"mahadev_general_settings_v1",
+ emergency:"mahadev_emergency_state_v1"
+};
+function get(key,fallback){
+ try{const x=JSON.parse(localStorage.getItem(key));return x===null?fallback:x}
+ catch(e){return fallback}
+}
+function put(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function saveProfile(){
+ put(KEYS.profile,{
+  company:document.getElementById("company").value.trim(),
+  owner:document.getElementById("owner").value.trim(),
+  location:document.getElementById("location").value.trim(),
+  region:document.getElementById("region").value.trim()
+ });
+ alert("Owner profile saved locally.");
+}
+function savePermission(){
+ const agent=document.getElementById("agent").value;
+ const permission=document.getElementById("permission").value;
+ const restriction=document.getElementById("restriction").value.trim();
+ const list=get(KEYS.permissions,[]);
+ const existing=list.findIndex(x=>x.agent===agent);
+ const record={agent,permission,restriction,updatedAt:new Date().toISOString()};
+ if(existing>=0)list[existing]=record;
+ else list.push(record);
+ put(KEYS.permissions,list);
+ document.getElementById("restriction").value="";
+ renderPermissions();
+ alert("Permission preference saved locally.");
+}
+function renderPermissions(){
+ const list=get(KEYS.permissions,[]);
+ document.getElementById("permissionList").innerHTML=list.length?
+ list.map(x=>`<div class="rule"><b>${safe(x.agent)}</b>
+ <span class="badge">${safe(x.permission)}</span>
+ <p class="muted">${safe(x.restriction||"No additional restrictions")}</p>
+ <button class="secondary" onclick="removePermission('${safe(x.agent)}')">Remove Setting</button>
+ </div>`).join("")
+ :'<p class="muted">No custom agent permissions saved yet.</p>';
+}
+function removePermission(agent){
+ if(!confirm("Remove this local permission preference?"))return;
+ put(KEYS.permissions,get(KEYS.permissions,[]).filter(x=>x.agent!==agent));
+ renderPermissions();
+}
+function saveFinancial(){
+ const limit=Number(document.getElementById("expenseLimit").value);
+ if(!Number.isFinite(limit)||limit<0||limit>1000000){
+  alert("Enter a valid amount between 0 and 1000000.");
+  return;
+ }
+ put(KEYS.finance,{
+  policy:document.getElementById("financialPolicy").value,
+  expenseLimit:limit
+ });
+ alert("Financial policy saved locally.");
+}
+function savePrivacy(){
+ put(KEYS.privacy,{
+  protect:document.getElementById("protect").checked,
+  noSecrets:document.getElementById("noSecrets").checked,
+  approvalGate:document.getElementById("approvalGate").checked
+ });
+ alert("Privacy preferences saved locally.");
+}
+function emergencyPause(){
+ if(!confirm("Set local MAHADEV AI interface status to PAUSED?"))return;
+ put(KEYS.emergency,"PAUSED");
+ renderEmergency();
+}
+function resumeSystem(){
+ if(!confirm("Resume the local interface status?"))return;
+ put(KEYS.emergency,"ACTIVE");
+ renderEmergency();
+}
+function renderEmergency(){
+ const status=get(KEYS.emergency,"ACTIVE");
+ document.getElementById("systemStatus").textContent=status;
+}
+function saveGeneral(){
+ put(KEYS.general,{
+  language:document.getElementById("language").value,
+  workRegion:document.getElementById("workRegion").value
+ });
+ alert("System preferences saved locally.");
+}
+function exportSettings(){
+ const backup={};
+ Object.entries(KEYS).forEach(([name,key])=>backup[name]=get(key,null));
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="mahadev-ai-settings-backup.json";a.click();
+ URL.revokeObjectURL(url);
+}
+function loadSettings(){
+ const p=get(KEYS.profile,null);
+ if(p){
+  company.value=p.company||company.value;
+  owner.value=p.owner||owner.value;
+  location.value=p.location||location.value;
+  region.value=p.region||region.value;
+ }
+ const f=get(KEYS.finance,null);
+ if(f){
+  financialPolicy.value=f.policy||"all";
+  expenseLimit.value=f.expenseLimit??0;
+ }
+ const privacy=get(KEYS.privacy,null);
+ if(privacy){
+  protect.checked=privacy.protect!==false;
+  noSecrets.checked=privacy.noSecrets!==false;
+  approvalGate.checked=privacy.approvalGate!==false;
+ }
+ const g=get(KEYS.general,null);
+ if(g){
+  language.value=g.language||"gu";
+  workRegion.value=g.workRegion||"Gujarat";
+ }
+ renderPermissions();
+ renderEmergency();
+}
+loadSettings();
+</script>
+</body>
+</html>
