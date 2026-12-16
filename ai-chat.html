@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAHADEV AI | Command Center</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d32;--line:#293550;--text:#edf2ff;--muted:#9ba9c4;--gold:#f5bd55;--green:#36c98b;--blue:#65a9ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:20px;background:#111a2d;border-bottom:1px solid var(--line)}
+h1{margin:0;color:var(--gold);font-size:23px}
+header p{font-size:13px;color:var(--muted)}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#10182a}
+nav a{white-space:nowrap;text-decoration:none;color:#dce6ff;background:#202b43;padding:9px 12px;border-radius:8px;font-size:13px}
+main{max-width:1000px;margin:auto;padding:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:14px}
+h2{font-size:17px;color:var(--gold);margin:0 0 13px}
+.status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.chatbox{height:390px;overflow-y:auto;background:#0c1426;border:1px solid var(--line);border-radius:10px;padding:12px}
+.message{max-width:88%;padding:11px 13px;border-radius:12px;margin:10px 0;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{background:#243c62;margin-left:auto}
+.ai{background:#202b43;margin-right:auto}
+.message small{display:block;color:#b7c4dc;font-size:10px;margin-bottom:5px}
+.composer{display:flex;gap:8px;margin-top:10px}
+textarea,input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0c1426;color:white;font-size:14px}
+textarea{resize:vertical;min-height:48px;max-height:130px}
+button{border:0;border-radius:8px;background:var(--gold);padding:11px 14px;font-weight:bold;cursor:pointer}
+.secondary{background:#293954;color:white}
+.danger{background:#522c38;color:#ffd9df}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{font-size:12px}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}
+.notice{font-size:12px;color:var(--muted);line-height:1.7}
+.task{padding:10px;border-bottom:1px solid var(--line);font-size:13px}
+@media(max-width:600px){main{padding:10px}.chatbox{height:350px}.composer button{padding:10px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>MAHADEV AI — COMMAND CENTER</h1>
+<p>Your Company • Your AI Team • Your Final Authority</p>
+<div class="status"><span class="dot"></span> Interface Ready — AI Backend Connection Pending</div>
+</header>
+<nav>
+<a href="ceo.html">CEO Dashboard</a>
+<a href="chief-manager.html">Chief Manager</a>
+<a href="agents.html">Agents</a>
+<a href="departments.html">Departments</a>
+<a href="tasks.html">Tasks</a>
+<a href="reports.html">Reports</a>
+<a href="approvals.html">Approvals</a>
+<a href="ai-chat.html">AI Chat</a>
+<a href="voice.html">Voice</a>
+</nav>
+<main>
+
+<section class="panel">
+<h2>Chat with MAHADEV AI</h2>
+<div class="chatbox" id="chat">
+<div class="message ai">
+<small>MAHADEV AI • LOCAL INTERFACE</small>
+Namaste! Welcome to MAHADEV ENTERPRISE Command Center.
+
+You can write your instructions here. This interface can save your messages and create local task records. Real AI responses will be enabled after secure backend integration.
+</div>
+</div>
+<div class="composer">
+<textarea id="message" placeholder="Type your command..."></textarea>
+<button id="send">Send</button>
+</div>
+<p class="notice">Enter key to send • Shift + Enter for a new line</p>
+</section>
+
+<section class="panel">
+<h2>Quick Commands</h2>
+<div class="quick">
+<button class="secondary" onclick="quick('Show my company task summary')">Task Summary</button>
+<button class="secondary" onclick="quick('Create a FASTag customer lead generation task')">FASTag Leads</button>
+<button class="secondary" onclick="quick('Prepare a marketing research task')">Marketing Research</button>
+<button class="secondary" onclick="quick('Show pending CEO approvals')">Pending Approvals</button>
+<button class="secondary" onclick="quick('Prepare company performance report')">Company Report</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Assign a Task to Chief Manager</h2>
+<form id="taskForm">
+<label>Task Title *</label>
+<input id="taskTitle" required maxlength="120" placeholder="What should the team do?">
+<label>Instructions</label>
+<textarea id="taskDescription" placeholder="Write detailed instructions..."></textarea>
+<div class="grid">
+<div>
+<label>Department</label>
+<select id="taskDepartment">
+<option>Sales</option><option>Marketing</option><option>Operations</option>
+<option>Accounts</option><option>HR</option><option>Customer Support</option>
+<option>FASTag Support</option><option>Research & Analyst</option>
+</select>
+</div>
+<div>
+<label>Priority</label>
+<select id="taskPriority">
+<option>Normal</option><option>High</option><option>Urgent</option><option>Low</option>
+</select>
+</div>
+</div>
+<label>Deadline</label>
+<input id="taskDeadline" type="date">
+<button type="submit">Save & Assign Task</button>
+</form>
+<p class="notice">This saves the task locally for now. It does not yet send a live instruction to an AI agent.</p>
+</section>
+
+<section class="panel">
+<h2>Recent Local Tasks</h2>
+<div id="recentTasks"></div>
+</section>
+
+<section class="panel">
+<h2>Command History</h2>
+<div id="history"></div>
+<button class="danger" onclick="clearHistory()">Clear Chat History</button>
+<p class="notice">Messages are stored in this browser only. Do not enter passwords, OTPs, API keys, bank details or confidential customer information here.</p>
+</section>
+</main>
+
+<script>
+const CHAT_KEY="mahadev_ai_chat_v1";
+const TASK_KEY="mahadev_tasks_v1";
+function read(key){
+ try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[]}
+ catch(e){return []}
+}
+let messages=read(CHAT_KEY);
+function saveMessages(){localStorage.setItem(CHAT_KEY,JSON.stringify(messages))}
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function addMessage(role,text){
+ messages.push({role,text:String(text),time:new Date().toISOString()});
+ if(messages.length>200)messages=messages.slice(-200);
+ saveMessages();
+ renderChat();
+}
+function renderChat(){
+ const box=document.getElementById("chat");
+ box.innerHTML=messages.map(m=>`
+ <div class="message ${m.role==="user"?"user":"ai"}">
+ <small>${m.role==="user"?"YOU":"MAHADEV AI • LOCAL MODE"} — ${safe(new Date(m.time).toLocaleString())}</small>
+ ${safe(m.text)}
+ </div>`).join("");
+ box.scrollTop=box.scrollHeight;
+}
+function sendMessage(){
+ const input=document.getElementById("message");
+ const value=input.value.trim();
+ if(!value)return;
+ addMessage("user",value);
+ input.value="";
+ addMessage("ai","Your command has been saved in the local Command History. Live AI processing is not connected yet. Use the Task Assignment section to save a task for the team.");
+}
+function quick(text){
+ document.getElementById("message").value=text;
+ sendMessage();
+}
+document.getElementById("send").addEventListener("click",sendMessage);
+document.getElementById("message").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}
+});
+document.getElementById("taskForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const title=document.getElementById("taskTitle").value.trim();
+ if(!title)return;
+ const tasks=read(TASK_KEY);
+ tasks.unshift({
+  id:"MH-"+Date.now().toString(36).toUpperCase(),
+  title,
+  description:document.getElementById("taskDescription").value.trim(),
+  department:document.getElementById("taskDepartment").value,
+  agent:"Chief Manager",
+  priority:document.getElementById("taskPriority").value,
+  deadline:document.getElementById("taskDeadline").value,
+  approval:"No",
+  createdBy:"CEO via AI Chat",
+  status:"Pending",
+  report:"",
+  createdAt:new Date().toISOString()
+ });
+ localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
+ e.target.reset();
+ addMessage("ai","Task saved locally: "+title+". It is now visible in the Task Center. Live agent execution will be connected later.");
+ renderTasks();
+});
+function renderTasks(){
+ const tasks=read(TASK_KEY).slice(0,8);
+ document.getElementById("recentTasks").innerHTML=tasks.length?
+ tasks.map(t=>`<div class="task"><b>${safe(t.title)}</b><br>
+ <span class="notice">${safe(t.department)} • ${safe(t.status||"Pending")} • ${safe(t.priority||"Normal")}</span></div>`).join("")
+ :'<p class="notice">No tasks saved yet.</p>';
+}
+function renderHistory(){
+ document.getElementById("history").innerHTML=messages.length?
+ messages.slice(-10).reverse().map(m=>`<div class="task"><b>${m.role==="user"?"You":"MAHADEV AI"}</b><br>${safe(m.text)}<br><span class="notice">${safe(new Date(m.time).toLocaleString())}</span></div>`).join("")
+ :'<p class="notice">No command history.</p>';
+}
+function clearHistory(){
+ if(!confirm("Clear all local chat messages?"))return;
+ messages=[];
+ saveMessages();
+ renderChat();
+ renderHistory();
+}
+renderChat();
+renderTasks();
+renderHistory();
+</script>
+</body>
+</html>
