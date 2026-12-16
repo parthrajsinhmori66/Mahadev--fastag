@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAHADEV AI | Reports Center</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d32;--line:#293550;--text:#edf2ff;--muted:#9ba9c4;--gold:#f5bd55;--green:#36c98b;--red:#ff7373;--blue:#65a9ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:20px;background:#111a2d;border-bottom:1px solid var(--line)}
+h1{margin:0;color:var(--gold);font-size:23px}
+header p{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#10182a}
+nav a{white-space:nowrap;color:#dce6ff;text-decoration:none;padding:9px 12px;background:#202b43;border-radius:8px;font-size:13px}
+main{max-width:1100px;margin:auto;padding:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}
+.card small{color:var(--muted)}
+.card strong{display:block;font-size:26px;margin-top:8px}
+.panel{margin-top:16px}
+h2{font-size:18px;color:var(--gold);margin:0 0 14px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:#0c1426;color:white}
+button{padding:11px 14px;border:0;border-radius:8px;background:var(--gold);font-weight:bold;margin:8px 5px 0 0;cursor:pointer}
+.secondary{background:#293954;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.report-row{padding:12px;border-bottom:1px solid var(--line)}
+.report-row:last-child{border:0}
+.row-title{font-weight:bold}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.bar{height:9px;background:#293550;border-radius:10px;margin-top:7px;overflow:hidden}
+.fill{height:100%;background:var(--green);border-radius:10px}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+th{color:var(--gold)}
+.table-wrap{overflow-x:auto}
+.notice{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}main{padding:11px}}
+</style>
+</head>
+<body>
+<header>
+<h1>MAHADEV AI — REPORTS CENTER</h1>
+<p>Company Performance • Department Reports • Agent Productivity</p>
+</header>
+<nav>
+<a href="ceo.html">CEO Dashboard</a>
+<a href="chief-manager.html">Chief Manager</a>
+<a href="agents.html">Agents</a>
+<a href="departments.html">Departments</a>
+<a href="tasks.html">Tasks</a>
+<a href="reports.html">Reports</a>
+<a href="approvals.html">Approvals</a>
+</nav>
+<main>
+<section class="stats">
+<div class="card"><small>Total Tasks</small><strong id="total">0</strong></div>
+<div class="card"><small>Completed</small><strong id="completed">0</strong></div>
+<div class="card"><small>Pending</small><strong id="pending">0</strong></div>
+<div class="card"><small>In Progress</small><strong id="progress">0</strong></div>
+<div class="card"><small>Blocked</small><strong id="blocked">0</strong></div>
+<div class="card"><small>Completion Rate</small><strong id="rate">0%</strong></div>
+</section>
+
+<section class="panel">
+<h2>Report Filters</h2>
+<div class="grid">
+<div>
+<label>Department</label>
+<select id="department">
+<option value="All">All Departments</option>
+<option>Sales</option><option>Marketing</option>
+<option>Operations</option><option>Accounts</option>
+<option>HR</option><option>Customer Support</option>
+<option>FASTag Support</option><option>Research & Analyst</option>
+</select>
+</div>
+<div>
+<label>Report Date</label>
+<select id="period">
+<option value="all">All Time</option>
+<option value="today">Today</option>
+<option value="week">Last 7 Days</option>
+<option value="month">Last 30 Days</option>
+</select>
+</div>
+</div>
+<button onclick="render()">Apply Filters</button>
+<button class="secondary" onclick="downloadCSV()">Download CSV Report</button>
+</section>
+
+<section class="panel">
+<h2>Department Performance</h2>
+<div id="departmentReports"></div>
+</section>
+
+<section class="panel">
+<h2>Agent Performance</h2>
+<div id="agentReports"></div>
+</section>
+
+<section class="panel">
+<h2>Task Report Details</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Task</th><th>Department</th><th>Agent</th><th>Status</th><th>Priority</th><th>Deadline</th></tr></thead>
+<tbody id="taskRows"></tbody>
+</table>
+</div>
+<div id="empty" class="empty" style="display:none">No task reports available for this filter.</div>
+</section>
+
+<section class="panel">
+<h2>Report Summary</h2>
+<p id="summary" class="notice">No report data available.</p>
+<p class="notice">Data source: tasks saved in this browser. Supabase live reporting and real AI-agent activity will be connected in the backend integration phase.</p>
+</section>
+</main>
+
+<script>
+const KEYS=["mahadev_tasks_v1","mahadevTasks","mahadev_chief_tasks_v1"];
+const departments=["Sales","Marketing","Operations","Accounts","HR","Customer Support","FASTag Support","Research & Analyst"];
+function readArray(key){
+ try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[]}
+ catch(e){return []}
+}
+function normalize(t,i){
+ return {
+  id:t.id||"TASK-"+i,
+  title:t.title||t.task||"Untitled",
+  department:t.department||"Operations",
+  agent:t.agent||t.assignedTo||t.assignedAgent||"",
+  status:t.status||"Pending",
+  priority:t.priority||"Normal",
+  deadline:t.deadline||"",
+  report:t.report||"",
+  createdAt:t.createdAt||t.date||""
+ };
+}
+function getTasks(){
+ const all=[];
+ const seen=new Set();
+ KEYS.forEach(key=>readArray(key).forEach((t,i)=>{
+  const n=normalize(t,i);
+  const unique=String(n.id);
+  if(!seen.has(unique)){seen.add(unique);all.push(n)}
+ }));
+ return all;
+}
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function filteredTasks(){
+ let data=getTasks();
+ const dep=document.getElementById("department").value;
+ const period=document.getElementById("period").value;
+ if(dep!=="All")data=data.filter(t=>t.department===dep);
+ if(period!=="all"){
+  const days=period==="today"?1:period==="week"?7:30;
+  const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-(days-1));
+  data=data.filter(t=>{
+   const d=new Date(t.createdAt);
+   return !isNaN(d)&&d>=start;
+  });
+ }
+ return data;
+}
+function count(data,status){return data.filter(t=>t.status===status).length}
+function render(){
+ const data=filteredTasks();
+ const total=data.length,done=count(data,"Completed");
+ document.getElementById("total").textContent=total;
+ document.getElementById("completed").textContent=done;
+ document.getElementById("pending").textContent=count(data,"Pending");
+ document.getElementById("progress").textContent=count(data,"In Progress");
+ document.getElementById("blocked").textContent=count(data,"Blocked");
+ document.getElementById("rate").textContent=(total?Math.round(done/total*100):0)+"%";
+
+ document.getElementById("departmentReports").innerHTML=departments.map(dep=>{
+  const items=data.filter(t=>t.department===dep);
+  const completed=count(items,"Completed");
+  const percent=items.length?Math.round(completed/items.length*100):0;
+  return `<div class="report-row">
+   <div class="row-title">${safe(dep)}</div>
+   <div class="muted">${items.length} tasks • ${completed} completed • ${count(items,"Pending")} pending • ${count(items,"Blocked")} blocked</div>
+   <div class="bar"><div class="fill" style="width:${percent}%"></div></div>
+   <div class="muted">${percent}% completed</div>
+  </div>`;
+ }).join("");
+
+ const agents=[...new Set(data.map(t=>t.agent).filter(Boolean))];
+ document.getElementById("agentReports").innerHTML=agents.length?agents.map(agent=>{
+  const items=data.filter(t=>t.agent===agent);
+  return `<div class="report-row">
+   <div class="row-title">${safe(agent)}</div>
+   <div class="muted">${items.length} assigned • ${count(items,"Completed")} completed • ${count(items,"In Progress")} in progress • ${count(items,"Pending")} pending</div>
+  </div>`;
+ }).join(""):'<div class="empty">No assigned agents found in these tasks.</div>';
+
+ document.getElementById("taskRows").innerHTML=data.map(t=>`<tr>
+  <td>${safe(t.title)}</td><td>${safe(t.department)}</td>
+  <td>${safe(t.agent||"Unassigned")}</td><td>${safe(t.status)}</td>
+  <td>${safe(t.priority)}</td><td>${safe(t.deadline||"Not set")}</td>
+ </tr>`).join("");
+ document.getElementById("empty").style.display=data.length?"none":"block";
+ document.getElementById("summary").textContent=total?
+  `There are ${total} tasks in this report. ${done} completed, ${count(data,"Pending")} pending, ${count(data,"In Progress")} in progress and ${count(data,"Blocked")} blocked. Completion rate: ${Math.round(done/total*100)}%.`:
+  "No task data found. Create tasks in the Task Center first.";
+}
+function downloadCSV(){
+ const data=filteredTasks();
+ if(!data.length){alert("No data available to download.");return}
+ const headers=["Task ID","Task","Department","Agent","Status","Priority","Deadline","Report"];
+ const rows=data.map(t=>[t.id,t.title,t.department,t.agent,t.status,t.priority,t.deadline,t.report]);
+ const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="mahadev-task-report.csv";a.click();
+ URL.revokeObjectURL(url);
+}
+document.getElementById("department").addEventListener("change",render);
+document.getElementById("period").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
