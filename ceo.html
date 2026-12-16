@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAHADEV AI - CEO Dashboard</title>
+<style>
+:root{--navy:#0b2a55;--gold:#f59e0b;--bg:#eef1f6;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px system-ui,"Noto Sans Gujarati",sans-serif;color:#14213d}
+header{background:var(--navy);color:white;padding:20px}
+header h2{margin:0;font-size:22px}
+header p{margin:6px 0 0;color:#dbeafe}
+main{max-width:850px;margin:auto;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;border:1px solid #d8deea;border-radius:14px;padding:16px;margin-bottom:12px}
+.stat{font-size:28px;font-weight:800;color:var(--navy)}
+.small{color:#64748b}
+h3{margin:0 0 12px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin:6px 0 12px;background:white}
+textarea{min-height:75px}
+button{border:0;border-radius:9px;padding:12px 16px;background:var(--navy);color:white;font-weight:700;margin:4px 3px 4px 0}
+.gold{background:var(--gold);color:#231600}
+.green{background:var(--green)}
+.red{background:var(--red)}
+.task{border:1px solid #d8deea;padding:12px;border-radius:10px;margin:9px 0;background:#fff}
+.pill{font-size:12px;background:#e2e8f0;padding:4px 8px;border-radius:20px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#chatlog{max-height:180px;overflow:auto;background:#f8fafc;padding:10px;border-radius:8px}
+footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h2>MAHADEV ENTERPRISE</h2>
+<p>OWNER / CEO COMMAND CENTER</p>
+<p>તમારી કંપની. તમારો નિર્ણય. તમારી AI ટીમ.</p>
+</header>
+
+<main>
+<div class="grid">
+<div class="card"><div class="stat" id="total">0</div><div class="small">Total Tasks</div></div>
+<div class="card"><div class="stat" id="pending">0</div><div class="small">Pending Tasks</div></div>
+<div class="card"><div class="stat" id="done">0</div><div class="small">Completed Tasks</div></div>
+<div class="card"><div class="stat" id="approval">0</div><div class="small">CEO Approvals</div></div>
+</div>
+
+<section class="card">
+<h3>🤖 MAHADEV AI Chief Manager</h3>
+<p class="small">કંપનીના બધા વિભાગોનું મુખ્ય નિયંત્રણ અહીં રહેશે.</p>
+<div class="grid">
+<div>👥 Sales</div><div>📢 Marketing</div>
+<div>🚚 Operations</div><div>💰 Accounts</div>
+<div>🧑‍💼 HR</div><div>☎️ Customer Support</div>
+<div>🚛 FASTag Support</div><div>🔎 Research & Analyst</div>
+</div>
+</section>
+
+<section class="card">
+<h3>➕ Assign New Task</h3>
+<label>Task Name</label>
+<input id="taskName" placeholder="ઉદાહરણ: નવા FASTag ગ્રાહકો શોધો">
+<label>Department</label>
+<select id="department">
+<option>Sales</option><option>Marketing</option>
+<option>Operations</option><option>Accounts</option>
+<option>HR</option><option>Customer Support</option>
+<option>FASTag Support</option><option>Research & Analyst</option>
+</select>
+<label>Priority</label>
+<select id="priority">
+<option>Normal</option><option>High</option><option>Urgent</option><option>Low</option>
+</select>
+<label>Deadline</label>
+<input type="date" id="deadline">
+<label>CEO Approval Required?</label>
+<select id="needsApproval"><option value="no">No</option><option value="yes">Yes</option></select>
+<button class="gold" onclick="addTask()">Assign Task</button>
+</section>
+
+<section class="card">
+<h3>📋 Task Control Center</h3>
+<div id="tasks"><p class="small">હજુ કોઈ Task નથી.</p></div>
+</section>
+
+<section class="card">
+<h3>🔐 CEO Approval Center</h3>
+<div id="approvals"><p class="small">હાલ કોઈ Approval નથી.</p></div>
+</section>
+
+<section class="card">
+<h3>🎙️ CEO Voice Command</h3>
+<p class="small">માઇક્રોફોન દબાવીને તમારો આદેશ બોલો. આ ફક્ત ટેક્સ્ટમાં ફેરવશે; હજી AI Agent સાથે જોડાયેલું નથી.</p>
+<textarea id="voiceText" placeholder="તમારો આદેશ અહીં દેખાશે..."></textarea>
+<button onclick="speak()">🎙️ Speak</button>
+</section>
+
+<section class="card">
+<h3>💬 CEO Chat</h3>
+<div id="chatlog">MAHADEV AI Dashboard તૈયાર છે. AI Chat જોડાણ હજી બાકી છે.</div>
+<input id="chatInput" placeholder="તમારો મેસેજ લખો...">
+<button onclick="sendChat()">Send</button>
+</section>
+
+<footer>MAHADEV ENTERPRISE • CEO CONTROL • Version 1.0</footer>
+</main>
+
+<script>
+let tasks=JSON.parse(localStorage.getItem("mahadevTasks")||"[]");
+
+function save(){
+ localStorage.setItem("mahadevTasks",JSON.stringify(tasks));
+ render();
+}
+
+function addTask(){
+ const name=document.getElementById("taskName").value.trim();
+ if(!name){alert("Task Name લખો");return}
+ tasks.push({
+ id:Date.now(),
+ name,
+ department:department.value,
+ priority:priority.value,
+ deadline:document.getElementById("deadline").value,
+ status:"Pending",
+ approval:needsApproval.value==="yes"?"Waiting":"Not Required",
+ report:""
+ });
+ document.getElementById("taskName").value="";
+ save();
+ alert("Task Dashboard માં ઉમેરાયું.");
+}
+
+function updateStatus(id,value){
+ const t=tasks.find(x=>x.id===id);
+ if(t)t.status=value;
+ save();
+}
+
+function updateReport(id,value){
+ const t=tasks.find(x=>x.id===id);
+ if(t)t.report=value;
+ localStorage.setItem("mahadevTasks",JSON.stringify(tasks));
+}
+
+function approve(id){
+ const t=tasks.find(x=>x.id===id);
+ if(t)t.approval="Approved by CEO";
+ save();
+}
+function reject(id){
+ const t=tasks.find(x=>x.id===id);
+ if(t)t.approval="Rejected by CEO";
+ save();
+}
+
+function render(){
+ document.getElementById("total").textContent=tasks.length;
+ document.getElementById("pending").textContent=tasks.filter(t=>t.status==="Pending").length;
+ document.getElementById("done").textContent=tasks.filter(t=>t.status==="Completed").length;
+ document.getElementById("approval").textContent=tasks.filter(t=>t.approval==="Waiting").length;
+
+ document.getElementById("tasks").innerHTML=tasks.length?tasks.map(t=>`
+ <div class="task">
+ <div class="row"><b>${escapeHTML(t.name)}</b><span class="pill">${escapeHTML(t.priority)}</span></div>
+ <p class="small">${escapeHTML(t.department)} • ${escapeHTML(t.deadline||"No deadline")}</p>
+ <p>Status: ${escapeHTML(t.status)}</p>
+ <select onchange="updateStatus(${t.id},this.value)">
+ <option ${t.status==="Pending"?"selected":""}>Pending</option>
+ <option ${t.status==="In Progress"?"selected":""}>In Progress</option>
+ <option ${t.status==="Completed"?"selected":""}>Completed</option>
+ <option ${t.status==="Blocked"?"selected":""}>Blocked</option>
+ </select>
+ <textarea placeholder="Work report / problem" onchange="updateReport(${t.id},this.value)">${escapeHTML(t.report)}</textarea>
+ <p class="small">Approval: ${escapeHTML(t.approval)}</p>
+ </div>`).join(""):"<p class='small'>હજુ કોઈ Task નથી.</p>";
+
+ const waiting=tasks.filter(t=>t.approval==="Waiting");
+ document.getElementById("approvals").innerHTML=waiting.length?waiting.map(t=>`
+ <div class="task"><b>${escapeHTML(t.name)}</b>
+ <p>${escapeHTML(t.department)}</p>
+ <button class="green" onclick="approve(${t.id})">Approve</button>
+ <button class="red" onclick="reject(${t.id})">Reject</button></div>`).join(""):"<p class='small'>હાલ કોઈ Approval નથી.</p>";
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function speak(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert("આ Browser માં Voice Recognition ઉપલબ્ધ નથી.");return}
+ const r=new SR();r.lang="gu-IN";r.onresult=e=>voiceText.value=e.results[0][0].transcript;r.start();
+}
+function sendChat(){
+ const box=document.getElementById("chatInput");
+ if(!box.value.trim())return;
+ document.getElementById("chatlog").innerHTML+="<p><b>CEO:</b> "+escapeHTML(box.value)+"</p><p class='small'>AI Chat જોડાણ માટે આગળનું Integration જરૂરી છે.</p>";
+ box.value="";
+}
+render();
+</script>
+</body>
+</html>
