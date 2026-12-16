@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAHADEV AI - Agent Team</title>
+<style>
+:root{--navy:#0b2a55;--gold:#f59e0b;--bg:#eef1f6;--ink:#14213d;--muted:#64748b;--line:#d8deea;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Noto Sans Gujarati",sans-serif}
+header{background:var(--navy);color:white;padding:20px}
+header h1{font-size:22px;margin:0}
+header p{margin:5px 0 0;color:#dbeafe}
+main{max-width:950px;margin:auto;padding:14px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:13px}
+h2{font-size:18px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 7px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{font-size:27px;font-weight:800;color:var(--navy)}
+.muted{font-size:13px;color:var(--muted)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;margin:5px 0 12px;background:white}
+textarea{min-height:75px}
+label{font-weight:650}
+button{border:0;border-radius:9px;padding:11px 15px;background:var(--navy);color:white;font:inherit;font-weight:700;margin:3px;cursor:pointer}
+.gold{background:var(--gold);color:#241600}
+.green{background:var(--green)}
+.red{background:var(--red)}
+.agent{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{background:#e2e8f0;padding:3px 9px;border-radius:20px;font-size:12px}
+.notice{background:#fff7e6;border-left:4px solid var(--gold);padding:12px;border-radius:8px;font-size:13px}
+footer{text-align:center;color:var(--muted);padding:18px;font-size:12px}
+@media(max-width:450px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MAHADEV ENTERPRISE</h1>
+<p>🤖 AI AGENT TEAM CONTROL CENTER</p>
+<p>Owner / CEO: Final Authority</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>👥 Agent Team Overview</h2>
+<div class="grid">
+<div><div class="stat" id="totalAgents">0</div><span class="muted">Total Agents</span></div>
+<div><div class="stat" id="activeAgents">0</div><span class="muted">Active Agents</span></div>
+<div><div class="stat" id="busyAgents">0</div><span class="muted">Working Agents</span></div>
+<div><div class="stat" id="pausedAgents">0</div><span class="muted">Paused Agents</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2>🏢 Department Team</h2>
+<div class="grid">
+<div class="tag">📈 Sales</div>
+<div class="tag">📢 Marketing</div>
+<div class="tag">🚚 Operations</div>
+<div class="tag">💰 Accounts</div>
+<div class="tag">👥 HR</div>
+<div class="tag">☎️ Customer Support</div>
+<div class="tag">🚛 FASTag Support</div>
+<div class="tag">🔎 Research & Analyst</div>
+</div>
+</section>
+
+<section class="card">
+<h2>➕ Add / Register Agent</h2>
+
+<label>Agent Name</label>
+<input id="agentName" placeholder="ઉદાહરણ: Gujarat Lead Researcher">
+
+<label>Agent Role</label>
+<select id="agentRole">
+<option>Researcher</option>
+<option>Lead Generation Agent</option>
+<option>Sales Agent</option>
+<option>Marketing Agent</option>
+<option>Social Media Manager</option>
+<option>Customer Support Agent</option>
+<option>FASTag Support Agent</option>
+<option>Operations Agent</option>
+<option>Accounts Analyst</option>
+<option>HR Assistant</option>
+<option>Editor</option>
+<option>Data Analyst</option>
+</select>
+
+<label>Department</label>
+<select id="agentDepartment">
+<option>Sales</option>
+<option>Marketing</option>
+<option>Operations</option>
+<option>Accounts</option>
+<option>HR</option>
+<option>Customer Support</option>
+<option>FASTag Support</option>
+<option>Research & Analyst</option>
+</select>
+
+<label>Agent Description</label>
+<textarea id="agentDescription" placeholder="આ Agent ની જવાબદારી લખો..."></textarea>
+
+<label>Permission Level</label>
+<select id="permission">
+<option value="routine">Routine Work Only</option>
+<option value="approval">CEO Approval Required</option>
+<option value="read">Read Only</option>
+</select>
+
+<button class="gold" onclick="addAgent()">➕ Register Agent</button>
+</section>
+
+<section class="card">
+<h2>🔍 Search & Filter Agents</h2>
+<input id="search" placeholder="Agent Name અથવા Role શોધો..." oninput="render()">
+<select id="filterDepartment" onchange="render()">
+<option value="">All Departments</option>
+<option>Sales</option><option>Marketing</option>
+<option>Operations</option><option>Accounts</option>
+<option>HR</option><option>Customer Support</option>
+<option>FASTag Support</option><option>Research & Analyst</option>
+</select>
+</section>
+
+<section class="card">
+<h2>🤖 Registered Agent Directory</h2>
+<div id="agentList"></div>
+</section>
+
+<section class="card">
+<h2>📋 Agent Performance & Reports</h2>
+<div id="reportList"><p class="muted">હજુ કોઈ રિપોર્ટ નથી.</p></div>
+</section>
+
+<section class="card">
+<h2>🛡️ CEO Permission Policy</h2>
+<div class="notice">
+<strong>Owner / CEO Final Authority</strong><br>
+કોઈ Agent ને નાણાકીય લેવડદેવડ, ગ્રાહકને અંતિમ વચન, ડેટા ડિલીટ, પાસવર્ડ બદલવા અથવા સુરક્ષા સેટિંગ બદલવાની મંજૂરી આપોઆપ નહીં મળે. આવા કામ માટે CEO ની મંજૂરી જરૂરી રહેશે.
+</div>
+</section>
+
+<footer>MAHADEV ENTERPRISE • AI AGENT TEAM • VERSION 1.0</footer>
+</main>
+
+<script>
+const KEY="mahadev_agents_v1";
+let agents=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+const defaultAgents=[
+{name:"Lead Researcher",role:"Researcher",department:"Research & Analyst",description:"નવા ગ્રાહકો અને બજારની માહિતી શોધવી.",permission:"read",status:"Active"},
+{name:"Sales Assistant",role:"Sales Agent",department:"Sales",description:"લીડ અને ગ્રાહક Follow-up માં મદદ.",permission:"routine",status:"Active"},
+{name:"Marketing Assistant",role:"Marketing Agent",department:"Marketing",description:"Marketing Content અને Campaign Planning.",permission:"approval",status:"Active"},
+{name:"FASTag Support Assistant",role:"FASTag Support Agent",department:"FASTag Support",description:"FASTag ગ્રાહક સમસ્યાઓ માટે સહાય.",permission:"approval",status:"Active"},
+{name:"Operations Assistant",role:"Operations Agent",department:"Operations",description:"દૈનિક કામગીરી અને Task Tracking.",permission:"routine",status:"Active"},
+{name:"Accounts Analyst",role:"Accounts Analyst",department:"Accounts",description:"આવક અને ખર્ચના રિપોર્ટ તૈયાર કરવા.",permission:"read",status:"Active"},
+{name:"Customer Support Assistant",role:"Customer Support Agent",department:"Customer Support",description:"ગ્રાહક પ્રશ્નો અને ફરિયાદો.",permission:"approval",status:"Active"},
+{name:"HR Assistant",role:"HR Assistant",department:"HR",description:"ટીમ અને કામની નોંધ રાખવી.",permission:"routine",status:"Active"}
+];
+
+function esc(v){
+return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+if(!agents.length){
+agents=defaultAgents.map((a,i)=>({...a,id:Date.now()+i,report:""}));
+localStorage.setItem(KEY,JSON.stringify(agents));
+}
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(agents));
+render();
+}
+
+function addAgent(){
+const name=document.getElementById("agentName").value.trim();
+if(!name){alert("Agent Name લખો.");return;}
+
+agents.push({
+id:Date.now(),
+name,
+role:agentRole.value,
+department:agentDepartment.value,
+description:agentDescription.value,
+permission:permission.value,
+status:"Active",
+report:""
+});
+
+document.getElementById("agentName").value="";
+document.getElementById("agentDescription").value="";
+save();
+alert("Agent Directory માં ઉમેરાયો.");
+}
+
+function changeStatus(id,value){
+const a=agents.find(x=>x.id===id);
+if(a)a.status=value;
+save();
+}
+
+function saveReport(id,value){
+const a=agents.find(x=>x.id===id);
+if(a)a.report=value;
+localStorage.setItem(KEY,JSON.stringify(agents));
+renderReports();
+}
+
+function deleteAgent(id){
+if(!confirm("આ Agent ને આ Browser ની Directory માંથી દૂર કરવો છે?"))return;
+agents=agents.filter(x=>x.id!==id);
+save();
+}
+
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+const dept=document.getElementById("filterDepartment").value;
+
+const shown=agents.filter(a=>
+(a.name+" "+a.role).toLowerCase().includes(q)&&
+(!dept||a.department===dept)
+);
+
+document.getElementById("totalAgents").textContent=agents.length;
+document.getElementById("activeAgents").textContent=agents.filter(a=>a.status==="Active").length;
+document.getElementById("busyAgents").textContent=agents.filter(a=>a.status==="Working").length;
+document.getElementById("pausedAgents").textContent=agents.filter(a=>a.status==="Paused").length;
+
+document.getElementById("agentList").innerHTML=shown.length?shown.map(a=>`
+<div class="agent">
+<div class="row"><h3>🤖 ${esc(a.name)}</h3><span class="tag">${esc(a.status)}</span></div>
+<p><b>${esc(a.role)}</b> • ${esc(a.department)}</p>
+<p class="muted">${esc(a.description)}</p>
+<p class="muted">Permission: ${esc(a.permission)}</p>
+<label>Agent Status</label>
+<select onchange="changeStatus(${a.id},this.value)">
+${["Active","Working","Paused"].map(s=>`<option ${a.status===s?"selected":""}>${s}</option>`).join("")}
+</select>
+<label>Work Report / Notes</label>
+<textarea onchange="saveReport(${a.id},this.value)" placeholder="Agent Report...">${esc(a.report)}</textarea>
+<button class="red" onclick="deleteAgent(${a.id})">Remove from Directory</button>
+</div>`).join(""):"<p class='muted'>કોઈ Agent મળ્યો નથી.</p>";
+
+renderReports();
+}
+
+function renderReports(){
+const list=agents.filter(a=>a.report&&a.report.trim());
+document.getElementById("reportList").innerHTML=list.length?list.map(a=>`
+<div class="agent"><b>${esc(a.name)}</b><p class="muted">${esc(a.department)}</p><p>${esc(a.report)}</p></div>`).join(""):"<p class='muted'>હજુ કોઈ રિપોર્ટ નથી.</p>";
+}
+
+render();
+</script>
+</body>
+</html>
