@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAHADEV AI | Voice Command</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d32;--line:#293550;--text:#edf2ff;--muted:#9ba9c4;--gold:#f5bd55;--green:#36c98b;--red:#ff7373}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:20px;background:#111a2d;border-bottom:1px solid var(--line)}
+h1{margin:0;color:var(--gold);font-size:23px}
+header p{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#10182a}
+nav a{white-space:nowrap;text-decoration:none;color:#dce6ff;background:#202b43;padding:9px 12px;border-radius:8px;font-size:13px}
+main{max-width:900px;margin:auto;padding:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;color:var(--gold);margin:0 0 14px}
+.center{text-align:center;padding:20px 5px}
+.mic{width:115px;height:115px;border-radius:50%;font-size:42px;background:#263956;color:white;border:3px solid var(--gold);cursor:pointer}
+.mic.listening{background:#642b38;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 15px #ff737322}}
+.status{margin:18px 0;color:var(--muted);font-size:14px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}
+select,textarea,input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0c1426;color:white;font-size:14px}
+textarea{min-height:100px;resize:vertical}
+button{border:0;border-radius:8px;padding:11px 14px;background:var(--gold);color:#171717;font-weight:bold;cursor:pointer;margin:5px 4px 5px 0}
+.secondary{background:#293954;color:white}
+.danger{background:#522c38;color:#ffd9df}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.command{padding:12px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6}
+.notice{font-size:12px;color:var(--muted);line-height:1.7}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){main{padding:10px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>MAHADEV AI — VOICE COMMAND</h1>
+<p>Speak to Your Company AI • Gujarati • Hindi • English</p>
+</header>
+<nav>
+<a href="ceo.html">CEO Dashboard</a>
+<a href="chief-manager.html">Chief Manager</a>
+<a href="agents.html">Agents</a>
+<a href="departments.html">Departments</a>
+<a href="tasks.html">Tasks</a>
+<a href="reports.html">Reports</a>
+<a href="approvals.html">Approvals</a>
+<a href="ai-chat.html">AI Chat</a>
+<a href="voice.html">Voice</a>
+<a href="settings.html">Settings</a>
+</nav>
+<main>
+
+<section class="panel center">
+<h2>Speak to MAHADEV AI</h2>
+<button class="mic" id="mic" aria-label="Start voice recognition">🎙️</button>
+<div class="status" id="status"><span class="dot"></span> Microphone is not active</div>
+<p class="notice">Tap the microphone to start. Tap Stop to finish listening.</p>
+<div class="actions" style="justify-content:center">
+<button class="secondary" id="stop">Stop Listening</button>
+<button class="secondary" id="clear">Clear Text</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Voice Language</h2>
+<label>Select Language</label>
+<select id="language">
+<option value="gu-IN">Gujarati (ગુજરાતી)</option>
+<option value="hi-IN">Hindi (हिन्दी)</option>
+<option value="en-IN">English (India)</option>
+<option value="en-US">English (US)</option>
+</select>
+<label>Recognized Voice Command</label>
+<textarea id="transcript" placeholder="Your spoken words will appear here..."></textarea>
+<div class="actions">
+<button id="save">Save Command</button>
+<button class="secondary" id="sendChat">Open in AI Chat</button>
+</div>
+<p class="notice">Recognized text can contain mistakes. Review it before using it as a task instruction.</p>
+</section>
+
+<section class="panel">
+<h2>Assign Voice Command as Task</h2>
+<label>Task Title</label>
+<input id="taskTitle" placeholder="Enter task title">
+<label>Department</label>
+<select id="department">
+<option>Sales</option><option>Marketing</option><option>Operations</option>
+<option>Accounts</option><option>HR</option><option>Customer Support</option>
+<option>FASTag Support</option><option>Research & Analyst</option>
+</select>
+<label>Priority</label>
+<select id="priority">
+<option>Normal</option><option>High</option><option>Urgent</option><option>Low</option>
+</select>
+<label>Deadline</label>
+<input id="deadline" type="date">
+<button id="createTask">Save Task</button>
+<p class="notice">This creates a local task record. It does not execute the task or send it to an AI agent yet.</p>
+</section>
+
+<section class="panel">
+<h2>Recent Voice Commands</h2>
+<div id="history"></div>
+<button class="danger" id="clearHistory">Clear Voice History</button>
+</section>
+
+<section class="panel">
+<h2>Voice & Security Rules</h2>
+<p class="notice">
+1. Microphone permission is required.<br>
+2. Browser speech recognition availability depends on device and browser support.<br>
+3. Always review recognized text before saving a task.<br>
+4. Voice commands cannot approve payments or sensitive actions automatically.<br>
+5. CEO approval will be required for important financial, security, legal and customer commitments.<br>
+6. This page does not continuously listen in the background.
+</p>
+</section>
+</main>
+
+<script>
+const HISTORY_KEY="mahadev_voice_history_v1";
+const TASK_KEY="mahadev_tasks_v1";
+let recognition=null;
+let listening=false;
+
+function read(key){
+ try{
+  const data=JSON.parse(localStorage.getItem(key)||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(e){return []}
+}
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function setStatus(text){
+ document.getElementById("status").textContent=text;
+}
+function getRecognition(){
+ const API=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!API)return null;
+ const r=new API();
+ r.continuous=true;
+ r.interimResults=true;
+ r.lang=document.getElementById("language").value;
+ r.onstart=()=>{
+  listening=true;
+  document.getElementById("mic").classList.add("listening");
+  setStatus("Listening... Speak now.");
+ };
+ r.onresult=e=>{
+  let finalText="";
+  let interim="";
+  for(let i=e.resultIndex;i<e.results.length;i++){
+   const text=e.results[i][0].transcript;
+   if(e.results[i].isFinal)finalText+=text;
+   else interim+=text;
+  }
+  const box=document.getElementById("transcript");
+  if(finalText)box.value=(box.value+" "+finalText).trim();
+  setStatus(interim?"Hearing: "+interim:"Listening... Speak now.");
+ };
+ r.onerror=e=>{
+  setStatus("Voice error: "+e.error+". Check microphone permission or browser support.");
+ };
+ r.onend=()=>{
+  listening=false;
+  document.getElementById("mic").classList.remove("listening");
+  setStatus("Listening stopped.");
+ };
+ return r;
+}
+function startListening(){
+ if(listening){
+  stopListening();
+  return;
+ }
+ recognition=getRecognition();
+ if(!recognition){
+  setStatus("Speech recognition is not supported in this browser. Try a supported browser.");
+  return;
+ }
+ try{recognition.start();}
+ catch(e){setStatus("Could not start microphone. Please try again.");}
+}
+function stopListening(){
+ if(recognition&&listening){
+  try{recognition.stop();}catch(e){}
+ }
+ listening=false;
+ document.getElementById("mic").classList.remove("listening");
+}
+document.getElementById("mic").addEventListener("click",startListening);
+document.getElementById("stop").addEventListener("click",stopListening);
+document.getElementById("language").addEventListener("change",()=>{
+ if(listening){
+  stopListening();
+  setStatus("Language changed. Tap microphone to start again.");
+ }
+});
+document.getElementById("clear").addEventListener("click",()=>{
+ document.getElementById("transcript").value="";
+});
+function saveVoice(){
+ const text=document.getElementById("transcript").value.trim();
+ if(!text){alert("No voice command to save.");return}
+ const history=read(HISTORY_KEY);
+ history.unshift({
+  id:"VOICE-"+Date.now(),
+  text,
+  language:document.getElementById("language").value,
+  createdAt:new Date().toISOString()
+ });
+ localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
+ renderHistory();
+ alert("Voice command saved locally.");
+}
+document.getElementById("save").addEventListener("click",saveVoice);
+document.getElementById("sendChat").addEventListener("click",()=>{
+ const text=document.getElementById("transcript").value.trim();
+ if(!text){alert("Please record or type a command first.");return}
+ location.href="ai-chat.html?command="+encodeURIComponent(text);
+});
+document.getElementById("createTask").addEventListener("click",()=>{
+ const title=document.getElementById("taskTitle").value.trim();
+ const description=document.getElementById("transcript").value.trim();
+ if(!title){alert("Enter a task title.");return}
+ if(!description){alert("Record or enter the task instructions.");return}
+ const tasks=read(TASK_KEY);
+ tasks.unshift({
+  id:"MH-"+Date.now().toString(36).toUpperCase(),
+  title,
+  description,
+  department:document.getElementById("department").value,
+  agent:"Chief Manager",
+  priority:document.getElementById("priority").value,
+  deadline:document.getElementById("deadline").value,
+  approval:"No",
+  createdBy:"CEO via Voice",
+  status:"Pending",
+  report:"",
+  createdAt:new Date().toISOString()
+ });
+ localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
+ alert("Task saved locally. Open Task Center to view it.");
+ document.getElementById("taskTitle").value="";
+});
+function renderHistory(){
+ const data=read(HISTORY_KEY);
+ document.getElementById("history").innerHTML=data.length?
+ data.slice(0,15).map(x=>`
+ <div class="command">
+ <b>${safe(x.language)}</b><br>
+ ${safe(x.text)}<br>
+ <span class="notice">${safe(new Date(x.createdAt).toLocaleString())}</span>
+ </div>`).join("")
+ :'<p class="notice">No voice commands saved yet.</p>';
+}
+document.getElementById("clearHistory").addEventListener("click",()=>{
+ if(!confirm("Delete all saved voice command history from this browser?"))return;
+ localStorage.removeItem(HISTORY_KEY);
+ renderHistory();
+});
+renderHistory();
+</script>
+</body>
+</html>
