@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAHADEV AI - Chief Manager</title>
+<style>
+:root{--navy:#0b2a55;--gold:#f59e0b;--bg:#eef1f6;--ink:#14213d;--muted:#64748b;--line:#d8deea;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Noto Sans Gujarati",sans-serif}
+header{background:var(--navy);color:white;padding:20px}
+header h1{font-size:21px;margin:0}
+header p{margin:5px 0 0;color:#dbeafe}
+main{max-width:900px;margin:auto;padding:14px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:13px}
+h2{font-size:18px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{font-size:28px;font-weight:800;color:var(--navy)}
+.muted{color:var(--muted);font-size:13px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;margin:5px 0 12px;background:#fff}
+textarea{min-height:85px;resize:vertical}
+label{font-weight:650}
+button{border:0;border-radius:9px;padding:11px 15px;background:var(--navy);color:white;font-weight:700;font:inherit;margin:3px;cursor:pointer}
+.gold{background:var(--gold);color:#231600}
+.green{background:var(--green)}
+.red{background:var(--red)}
+.task{border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0}
+.tag{display:inline-block;background:#e2e8f0;padding:3px 9px;border-radius:20px;font-size:12px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.dept{padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc}
+.notice{background:#fff7e6;border-left:4px solid var(--gold);padding:12px;border-radius:8px;font-size:13px}
+footer{text-align:center;color:var(--muted);padding:18px;font-size:12px}
+@media(max-width:450px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MAHADEV ENTERPRISE</h1>
+<p>🤖 AI CHIEF MANAGER COMMAND CENTER</p>
+<p>Owner / CEO: Final Decision Authority</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>👔 Chief Manager Overview</h2>
+<p class="muted">કંપનીના વિભાગો, કામ અને રિપોર્ટનું મુખ્ય સંચાલન.</p>
+<div class="grid">
+<div class="dept"><div class="stat" id="total">0</div><span class="muted">Total Tasks</span></div>
+<div class="dept"><div class="stat" id="pending">0</div><span class="muted">Pending Tasks</span></div>
+<div class="dept"><div class="stat" id="completed">0</div><span class="muted">Completed</span></div>
+<div class="dept"><div class="stat" id="blocked">0</div><span class="muted">Blocked Tasks</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2>🏢 Department Control</h2>
+<div class="grid">
+<div class="dept">📈 <b>Sales</b><p class="muted">Leads, Customers, Follow-up</p></div>
+<div class="dept">📢 <b>Marketing</b><p class="muted">Social Media, Campaigns</p></div>
+<div class="dept">🚚 <b>Operations</b><p class="muted">Daily Business Work</p></div>
+<div class="dept">💰 <b>Accounts</b><p class="muted">Income, Expenses, Reports</p></div>
+<div class="dept">👥 <b>HR</b><p class="muted">Team and Agent Management</p></div>
+<div class="dept">☎️ <b>Customer Support</b><p class="muted">Customer Questions</p></div>
+<div class="dept">🚛 <b>FASTag Support</b><p class="muted">FASTag Problems and Service</p></div>
+<div class="dept">🔎 <b>Research & Analyst</b><p class="muted">Market Research and Analysis</p></div>
+</div>
+</section>
+
+<section class="card">
+<h2>📝 CEO Command / New Task</h2>
+<label>CEO નો આદેશ / Task Name</label>
+<input id="taskName" placeholder="ઉદાહરણ: ગુજરાતના નવા FASTag ગ્રાહકો શોધો">
+
+<label>વિગતવાર સૂચના</label>
+<textarea id="description" placeholder="કામ કેવી રીતે કરવાનું છે તે લખો..."></textarea>
+
+<label>Department</label>
+<select id="department">
+<option>Sales</option>
+<option>Marketing</option>
+<option>Operations</option>
+<option>Accounts</option>
+<option>HR</option>
+<option>Customer Support</option>
+<option>FASTag Support</option>
+<option>Research & Analyst</option>
+</select>
+
+<label>Assigned Agent</label>
+<select id="agent">
+<option>Researcher</option>
+<option>Sales Agent</option>
+<option>Marketing Agent</option>
+<option>Customer Support Agent</option>
+<option>Operations Agent</option>
+<option>Analyst</option>
+<option>Editor</option>
+<option>DM Agent</option>
+</select>
+
+<label>Priority</label>
+<select id="priority">
+<option>Normal</option>
+<option>High</option>
+<option>Urgent</option>
+<option>Low</option>
+</select>
+
+<label>Deadline</label>
+<input id="deadline" type="date">
+
+<label>CEO Approval</label>
+<select id="approval">
+<option value="no">Routine - No special approval</option>
+<option value="yes">CEO Approval Required</option>
+</select>
+
+<button class="gold" onclick="createTask()">➕ Create & Assign Task</button>
+</section>
+
+<section class="card">
+<h2>📋 Assigned Tasks</h2>
+<div class="row">
+<span class="muted">બધા Task અહીં દેખાશે.</span>
+<button onclick="render()">Refresh</button>
+</div>
+<div id="taskList"></div>
+</section>
+
+<section class="card">
+<h2>📊 Agent Work Reports</h2>
+<div id="reportList"><p class="muted">હજુ કોઈ Agent Report નથી.</p></div>
+</section>
+
+<section class="card">
+<h2>🔐 CEO Approval Requests</h2>
+<div id="approvalList"><p class="muted">હાલ કોઈ Approval નથી.</p></div>
+</section>
+
+<section class="card">
+<h2>🚨 Problems & Alerts</h2>
+<div id="alertList"><p class="muted">હાલ કોઈ Blocked Task નથી.</p></div>
+</section>
+
+<section class="card">
+<h2>📨 CEO Message to Manager</h2>
+<textarea id="managerMessage" placeholder="Chief Manager માટે ખાસ સૂચના લખો..."></textarea>
+<button onclick="saveMessage()">Save Instruction</button>
+<p id="messageStatus" class="muted"></p>
+</section>
+
+<section class="card">
+<h2>🛡️ Owner Control Policy</h2>
+<div class="notice">
+<strong>CEO અંતિમ અધિકારી છે.</strong><br>
+AI Manager માત્ર મંજૂર કરેલા કામ કરશે. પૈસાની લેવડદેવડ, મહત્વના ગ્રાહક વચનો, ડેટા ડિલીટ, Security Changes અને મોટા નિર્ણયો માટે CEO ની સ્પષ્ટ મંજૂરી જરૂરી રહેશે.
+</div>
+</section>
+
+<footer>MAHADEV ENTERPRISE • AI CHIEF MANAGER • VERSION 1.0</footer>
+</main>
+
+<script>
+const KEY="mahadev_chief_tasks_v1";
+let tasks=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function esc(v){
+ return String(v||"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function persist(){
+ localStorage.setItem(KEY,JSON.stringify(tasks));
+ render();
+}
+
+function createTask(){
+ const name=document.getElementById("taskName").value.trim();
+ if(!name){alert("Task Name લખો.");return;}
+
+ tasks.unshift({
+ id:Date.now(),
+ name:name,
+ description:document.getElementById("description").value,
+ department:document.getElementById("department").value,
+ agent:document.getElementById("agent").value,
+ priority:document.getElementById("priority").value,
+ deadline:document.getElementById("deadline").value,
+ status:"Pending",
+ approval:document.getElementById("approval").value==="yes"?"Waiting":"Not Required",
+ report:"",
+ created:new Date().toLocaleString("en-IN")
+ });
+
+ document.getElementById("taskName").value="";
+ document.getElementById("description").value="";
+ persist();
+ alert("Task Chief Manager Dashboard માં ઉમેરાયો.");
+}
+
+function changeStatus(id,value){
+ const t=tasks.find(x=>x.id===id);
+ if(!t)return;
+ t.status=value;
+ persist();
+}
+
+function saveReport(id,value){
+ const t=tasks.find(x=>x.id===id);
+ if(!t)return;
+ t.report=value;
+ localStorage.setItem(KEY,JSON.stringify(tasks));
+ renderReports();
+}
+
+function approveTask(id,decision){
+ const t=tasks.find(x=>x.id===id);
+ if(!t)return;
+ t.approval=decision;
+ persist();
+}
+
+function render(){
+ document.getElementById("total").textContent=tasks.length;
+ document.getElementById("pending").textContent=tasks.filter(t=>t.status==="Pending").length;
+ document.getElementById("completed").textContent=tasks.filter(t=>t.status==="Completed").length;
+ document.getElementById("blocked").textContent=tasks.filter(t=>t.status==="Blocked").length;
+
+ document.getElementById("taskList").innerHTML=tasks.length?tasks.map(t=>`
+ <div class="task">
+ <div class="row"><b>${esc(t.name)}</b><span class="tag">${esc(t.priority)}</span></div>
+ <p class="muted">${esc(t.department)} • ${esc(t.agent)}</p>
+ <p>${esc(t.description)}</p>
+ <p class="muted">Deadline: ${esc(t.deadline||"Not set")} | ${esc(t.created)}</p>
+ <label>Task Status</label>
+ <select onchange="changeStatus(${t.id},this.value)">
+ ${["Pending","In Progress","Completed","Blocked"].map(s=>`<option ${t.status===s?"selected":""}>${s}</option>`).join("")}
+ </select>
+ <label>Agent Work Report</label>
+ <textarea onchange="saveReport(${t.id},this.value)" placeholder="Agent નો રિપોર્ટ અહીં લખો...">${esc(t.report)}</textarea>
+ <p class="muted">Approval: ${esc(t.approval)}</p>
+ </div>`).join(""):"<p class='muted'>હજુ કોઈ Task નથી.</p>";
+
+ renderReports();
+ renderApprovals();
+ renderAlerts();
+}
+
+function renderReports(){
+ const reported=tasks.filter(t=>t.report.trim());
+ document.getElementById("reportList").innerHTML=reported.length?reported.map(t=>`
+ <div class="task"><b>${esc(t.name)}</b><p>${esc(t.agent)} • ${esc(t.department)}</p><p>${esc(t.report)}</p></div>`).join(""):"<p class='muted'>હજુ કોઈ Agent Report નથી.</p>";
+}
+
+function renderApprovals(){
+ const list=tasks.filter(t=>t.approval==="Waiting");
+ document.getElementById("approvalList").innerHTML=list.length?list.map(t=>`
+ <div class="task"><b>${esc(t.name)}</b><p class="muted">${esc(t.department)} • ${esc(t.agent)}</p>
+ <button class="green" onclick="approveTask(${t.id},'Approved')">Approve</button>
+ <button class="red" onclick="approveTask(${t.id},'Rejected')">Reject</button></div>`).join(""):"<p class='muted'>હાલ કોઈ Approval બાકી નથી.</p>";
+}
+
+function renderAlerts(){
+ const list=tasks.filter(t=>t.status==="Blocked");
+ document.getElementById("alertList").innerHTML=list.length?list.map(t=>`
+ <div class="task"><b>🚨 ${esc(t.name)}</b><p>${esc(t.department)} • ${esc(t.agent)}</p><p>${esc(t.report||"Problem details pending")}</p></div>`).join(""):"<p class='muted'>હાલ કોઈ Blocked Task નથી.</p>";
+}
+
+function saveMessage(){
+ const m=document.getElementById("managerMessage").value.trim();
+ if(!m){alert("સૂચના લખો.");return;}
+ localStorage.setItem("mahadev_manager_instruction",m);
+ document.getElementById("messageStatus").textContent="સૂચના આ Browser માં સાચવાઈ. હજી AI Manager સુધી મોકલાતી નથી.";
+}
+
+render();
+</script>
+</body>
+</html>
