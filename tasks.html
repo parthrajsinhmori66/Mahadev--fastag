@@ -2,307 +2,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="mahadev-task-store.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAHADEV AI | Task Center</title>
-<style>
-:root{--bg:#0b1020;--panel:#151d32;--line:#293550;--text:#edf2ff;--muted:#9ba9c4;--gold:#f5bd55}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:20px;background:#111a2d}
-header h1{margin:0;color:var(--gold);font-size:23px}
-header p{color:var(--muted);font-size:13px}
-nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#10182a}
-nav a{white-space:nowrap;color:white;text-decoration:none;padding:9px 12px;background:#202b43;border-radius:8px;font-size:13px}
-main{max-width:1100px;margin:auto;padding:15px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}
-.stat small{color:var(--muted)}
-.stat strong{display:block;font-size:25px;margin-top:8px}
-.panel{margin-top:16px}
-h2{font-size:18px;color:var(--gold);margin:0 0 15px}
-label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}
-input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#0c1426;color:white;font-size:14px}
-textarea{min-height:75px;resize:vertical}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{border:0;border-radius:8px;padding:11px 14px;background:var(--gold);color:#171717;font-weight:bold;cursor:pointer;margin-top:12px}
-.secondary{background:#293954;color:white}
-.danger{background:#522c38;color:#ffd9df}
-.task{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px;background:#10182a}
-.task h3{margin:0 0 8px;font-size:16px}
-.meta{font-size:12px;color:var(--muted);line-height:1.8}
-.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#293954;font-size:11px;margin:3px}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.empty{text-align:center;padding:25px;color:var(--muted)}
-.notice{font-size:12px;color:var(--muted);line-height:1.6}
-@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}main{padding:12px}}
-</style>
-</head>
-<body>
-<header>
-<h1>MAHADEV AI — TASK CENTER</h1>
-<p>Owner Control • Task Assignment • Progress • Reports</p>
-</header>
-<nav>
-<a href="ceo.html">CEO Dashboard</a>
-<a href="chief-manager.html">Chief Manager</a>
-<a href="agents.html">Agents</a>
-<a href="departments.html">Departments</a>
-<a href="tasks.html">Tasks</a>
-<a href="reports.html">Reports</a>
-<a href="approvals.html">Approvals</a>
-<a href="ai-chat.html">AI Chat</a>
-<a href="voice.html">Voice</a>
-<a href="settings.html">Settings</a>
-</nav>
-<main>
-<section class="stats">
-<div class="stat"><small>Total Tasks</small><strong id="total">0</strong></div>
-<div class="stat"><small>Pending</small><strong id="pending">0</strong></div>
-<div class="stat"><small>In Progress</small><strong id="progress">0</strong></div>
-<div class="stat"><small>Completed</small><strong id="completed">0</strong></div>
-</section>
-
-<section class="panel">
-<h2>＋ Create New Task</h2>
-<form id="taskForm">
-<label>Task Title *</label>
-<input id="title" required maxlength="120" placeholder="Example: FASTag Customer Research">
-<label>Task Description</label>
-<textarea id="description" placeholder="Explain what needs to be done..."></textarea>
-<div class="grid">
-<div>
-<label>Department *</label>
-<select id="department" required>
-<option value="">Select Department</option>
-<option>Sales</option><option>Marketing</option><option>Operations</option>
-<option>Accounts</option><option>HR</option><option>Customer Support</option>
-<option>FASTag Support</option><option>Research & Analyst</option>
-</select>
-</div>
-<div>
-<label>Assign To (Agent)</label>
-<input id="agent" maxlength="80" placeholder="Agent name or role">
-</div>
-</div>
-<div class="grid">
-<div>
-<label>Priority</label>
-<select id="priority">
-<option>Normal</option><option>High</option><option>Urgent</option><option>Low</option>
-</select>
-</div>
-<div>
-<label>Deadline</label>
-<input id="deadline" type="date">
-</div>
-</div>
-<div class="grid">
-<div>
-<label>CEO Approval Required?</label>
-<select id="approval">
-<option value="No">No — Routine Task</option>
-<option value="Yes">Yes — CEO Approval</option>
-</select>
-</div>
-<div>
-<label>Created By</label>
-<select id="createdBy">
-<option>CEO</option><option>Chief Manager</option>
-</select>
-</div>
-</div>
-<button type="submit">Create Task</button>
-</form>
-<p class="notice">Tasks are currently stored in this browser. Supabase synchronization will be added during backend integration.</p>
-</section>
-
-<section class="panel">
-<h2>Task Filters</h2>
-<div class="grid">
-<div>
-<label>Search Tasks</label>
-<input id="search" placeholder="Search title, agent, department...">
-</div>
-<div>
-<label>Filter by Status</label>
-<select id="filterStatus">
-<option value="All">All Statuses</option>
-<option>Pending</option><option>In Progress</option>
-<option>Completed</option><option>Blocked</option>
-</select>
-</div>
-</div>
-</section>
-
-<section class="panel">
-<h2>All Tasks</h2>
-<div id="taskList"></div>
-</section>
-</main>
-
 <script>
-const STORAGE_KEY="mahadev_tasks_v1";
-const SOURCE_KEYS=[
- "mahadev_tasks_v1",
- "mahadevTasks",
- "mahadev_chief_tasks_v1"
-];
+const Store = window.MahadevTaskStore;
 
-function readArray(key){
- try{
-  const value=JSON.parse(localStorage.getItem(key)||"[]");
-  return Array.isArray(value)?value:[];
- }catch(e){return []}
+if (!Store) {
+  alert("Task Storage Library not loaded. Check mahadev-task-store.js");
+  throw new Error("MAHADEV Task Store missing");
 }
 
-function normalizeTask(t,i){
- return {
-  id:String(t.id??t.taskId??("MH-OLD-"+i)),
-  title:String(t.title||t.name||t.taskName||t.task||t.task_title||"Untitled Task"),
-  description:String(t.description||t.details||t.instructions||""),
-  department:String(t.department||"Operations"),
-  agent:String(t.agent||t.assignedTo||t.assignedAgent||""),
-  priority:String(t.priority||"Normal"),
-  deadline:String(t.deadline||""),
-  approval:String(t.approval??t.approvalRequired??t.ceoApproval??"No"),
-  createdBy:String(t.createdBy||t.created_by||"CEO"),
-  status:String(t.status||"Pending"),
-  report:String(t.report||t.notes||""),
-  createdAt:t.createdAt||t.created_at||new Date().toISOString()
- };
+let tasks = Store.load();
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
 }
 
-function loadTasks(){
- const result=[];
- const seen=new Set();
- SOURCE_KEYS.forEach(key=>{
-  readArray(key).forEach((raw,i)=>{
-   const t=normalizeTask(raw,i);
-   if(!seen.has(t.id)){
-    seen.add(t.id);
-    result.push(t);
-   }
-  });
- });
- return result;
+function refreshTasks() {
+  tasks = Store.load();
+  render();
 }
 
-let tasks=loadTasks();
-
-function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+function createId() {
+  return "MH-" + Date.now().toString(36).toUpperCase();
 }
 
-function save(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks));
- render();
-}
+document.getElementById("taskForm").addEventListener("submit", function(e) {
+  e.preventDefault();
 
-function createId(){
- return "MH-"+Date.now().toString(36).toUpperCase();
-}
+  const task = {
+    id: createId(),
+    title: document.getElementById("title").value.trim(),
+    description: document.getElementById("description").value.trim(),
+    department: document.getElementById("department").value,
+    agent: document.getElementById("agent").value.trim(),
+    priority: document.getElementById("priority").value,
+    deadline: document.getElementById("deadline").value,
+    approval: document.getElementById("approval").value,
+    createdBy: document.getElementById("createdBy").value,
+    status: "Pending",
+    report: "",
+    createdAt: new Date().toISOString()
+  };
 
-document.getElementById("taskForm").addEventListener("submit",e=>{
- e.preventDefault();
- const task={
-  id:createId(),
-  title:document.getElementById("title").value.trim(),
-  description:document.getElementById("description").value.trim(),
-  department:document.getElementById("department").value,
-  agent:document.getElementById("agent").value.trim(),
-  priority:document.getElementById("priority").value,
-  deadline:document.getElementById("deadline").value,
-  approval:document.getElementById("approval").value,
-  createdBy:document.getElementById("createdBy").value,
-  status:"Pending",
-  report:"",
-  createdAt:new Date().toISOString()
- };
- if(!task.title||!task.department)return;
- tasks.unshift(task);
- save();
- e.target.reset();
- alert("Task successfully saved.");
+  if (!task.title || !task.department) return;
+
+  if (!Store.upsert(task)) {
+    alert("Task save failed. Please check browser storage.");
+    return;
+  }
+
+  refreshTasks();
+  e.target.reset();
+  alert("Task successfully saved.");
 });
 
-function updateStatus(id,value){
- const task=tasks.find(t=>t.id===id);
- if(!task)return;
- task.status=value;
- save();
+function updateStatus(id, value) {
+  if (!Store.update(id, { status: value })) {
+    alert("Task update failed.");
+    return;
+  }
+  refreshTasks();
 }
 
-function updateReport(id){
- const task=tasks.find(t=>t.id===id);
- if(!task)return;
- const report=prompt("Enter task progress / work report:",task.report||"");
- if(report===null)return;
- task.report=report.trim();
- save();
+function updateReport(id) {
+  const task = tasks.find(t => t.id === id);
+  if (!task) return;
+
+  const report = prompt(
+    "Enter task progress / work report:",
+    task.report || ""
+  );
+
+  if (report === null) return;
+
+  if (!Store.update(id, { report: report.trim() })) {
+    alert("Report update failed.");
+    return;
+  }
+
+  refreshTasks();
 }
 
-function deleteTask(id){
- if(!confirm("Delete this task from this browser?"))return;
- tasks=tasks.filter(t=>t.id!==id);
- save();
+function deleteTask(id) {
+  alert("Delete is temporarily disabled to protect older task records.");
 }
 
-function render(){
- const status=document.getElementById("filterStatus").value;
- const search=document.getElementById("search").value.toLowerCase().trim();
+function render() {
+  const status = document.getElementById("filterStatus").value;
+  const search = document.getElementById("search").value.toLowerCase().trim();
 
- document.getElementById("total").textContent=tasks.length;
- document.getElementById("pending").textContent=tasks.filter(t=>t.status==="Pending").length;
- document.getElementById("progress").textContent=tasks.filter(t=>t.status==="In Progress").length;
- document.getElementById("completed").textContent=tasks.filter(t=>t.status==="Completed").length;
+  document.getElementById("total").textContent = tasks.length;
+  document.getElementById("pending").textContent =
+    tasks.filter(t => t.status === "Pending").length;
+  document.getElementById("progress").textContent =
+    tasks.filter(t => t.status === "In Progress").length;
+  document.getElementById("completed").textContent =
+    tasks.filter(t => t.status === "Completed").length;
 
- const filtered=tasks.filter(t=>{
-  const text=[t.title,t.description,t.agent,t.department].join(" ").toLowerCase();
-  return (status==="All"||t.status===status)&&text.includes(search);
- });
+  const filtered = tasks.filter(t => {
+    const text = [
+      t.title, t.description, t.agent, t.department
+    ].join(" ").toLowerCase();
 
- const list=document.getElementById("taskList");
- if(!filtered.length){
-  list.innerHTML='<div class="empty">No tasks found. Create your first task above.</div>';
-  return;
- }
+    return (status === "All" || t.status === status) &&
+      text.includes(search);
+  });
 
- list.innerHTML=filtered.map(t=>`
- <article class="task">
-  <h3>${safe(t.title)}</h3>
-  <div class="meta">
-   ID: ${safe(t.id)}<br>
-   Department: ${safe(t.department)}<br>
-   Assigned Agent: ${safe(t.agent||"Not assigned")}<br>
-   Priority: ${safe(t.priority)}<br>
-   Deadline: ${safe(t.deadline||"Not set")}<br>
-   Created By: ${safe(t.createdBy)}<br>
-   CEO Approval: ${safe(t.approval)}
-  </div>
-  <p>${safe(t.description)}</p>
-  <span class="tag">${safe(t.status)}</span>
-  <span class="tag">${safe(t.priority)} Priority</span>
-  ${t.approval==="Yes"?'<span class="tag">Approval Required</span>':""}
-  <label>Update Status</label>
-  <select onchange="updateStatus('${safe(t.id)}',this.value)">
-   ${["Pending","In Progress","Completed","Blocked"].map(s=>
-    `<option value="${s}" ${t.status===s?"selected":""}>${s}</option>`
-   ).join("")}
-  </select>
-  <p class="meta"><b>Work Report:</b><br>${safe(t.report||"No report submitted yet.")}</p>
-  <div class="actions">
-   <button class="secondary" onclick="updateReport('${safe(t.id)}')">Add / Edit Report</button>
-   <button class="danger" onclick="deleteTask('${safe(t.id)}')">Delete</button>
-  </div>
- </article>`).join("");
+  const list = document.getElementById("taskList");
+
+  if (!filtered.length) {
+    list.innerHTML =
+      '<div class="empty">No tasks found. Create your first task above.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(t => `
+    <article class="task">
+      <h3>${safe(t.title)}</h3>
+      <div class="meta">
+        ID: ${safe(t.id)}<br>
+        Department: ${safe(t.department)}<br>
+        Assigned Agent: ${safe(t.agent || "Not assigned")}<br>
+        Priority: ${safe(t.priority)}<br>
+        Deadline: ${safe(t.deadline || "Not set")}<br>
+        Created By: ${safe(t.createdBy)}<br>
+        CEO Approval: ${safe(t.approval)}
+      </div>
+      <p>${safe(t.description)}</p>
+      <span class="tag">${safe(t.status)}</span>
+      <span class="tag">${safe(t.priority)} Priority</span>
+      ${t.approval === "Yes" ? '<span class="tag">Approval Required</span>' : ""}
+      <label>Update Status</label>
+      <select onchange="updateStatus('${safe(t.id)}',this.value)">
+        ${["Pending","In Progress","Completed","Blocked"].map(s =>
+          `<option value="${s}" ${t.status === s ? "selected" : ""}>${s}</option>`
+        ).join("")}
+      </select>
+      <p class="meta"><b>Work Report:</b><br>
+        ${safe(t.report || "No report submitted yet.")}
+      </p>
+      <div class="actions">
+        <button class="secondary" onclick="updateReport('${safe(t.id)}')">
+          Add / Edit Report
+        </button>
+        <button class="danger" onclick="deleteTask('${safe(t.id)}')">
+          Delete (Paused)
+        </button>
+      </div>
+    </article>
+  `).join("");
 }
 
-document.getElementById("search").addEventListener("input",render);
-document.getElementById("filterStatus").addEventListener("change",render);
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("filterStatus").addEventListener("change", render);
+
+window.addEventListener("storage", function(e) {
+  if (
+    e.key === "mahadev_tasks_v2" ||
+    e.key === "mahadev_tasks_v1" ||
+    e.key === "mahadevTasks" ||
+    e.key === "mahadev_chief_tasks_v1"
+  ) {
+    refreshTasks();
+  }
+});
+
 render();
 </script>
 </body>
