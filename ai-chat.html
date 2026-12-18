@@ -1,223 +1,445 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAHADEV AI | Command Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHADEV AI Command Center</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#0b1020;--panel:#151d32;--line:#293550;--text:#edf2ff;--muted:#9ba9c4;--gold:#f5bd55;--green:#36c98b;--blue:#65a9ff}
+:root {
+  --bg:#080d18; --panel:#111b2c; --panel2:#17243a;
+  --text:#edf3ff; --muted:#9aabc4; --gold:#f5bd4f;
+  --green:#31d69a; --red:#ff7070; --border:#263751;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:20px;background:#111a2d;border-bottom:1px solid var(--line)}
-h1{margin:0;color:var(--gold);font-size:23px}
-header p{font-size:13px;color:var(--muted)}
-nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#10182a}
-nav a{white-space:nowrap;text-decoration:none;color:#dce6ff;background:#202b43;padding:9px 12px;border-radius:8px;font-size:13px}
-main{max-width:1000px;margin:auto;padding:14px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:14px}
-h2{font-size:17px;color:var(--gold);margin:0 0 13px}
-.status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
-.chatbox{height:390px;overflow-y:auto;background:#0c1426;border:1px solid var(--line);border-radius:10px;padding:12px}
-.message{max-width:88%;padding:11px 13px;border-radius:12px;margin:10px 0;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.user{background:#243c62;margin-left:auto}
-.ai{background:#202b43;margin-right:auto}
-.message small{display:block;color:#b7c4dc;font-size:10px;margin-bottom:5px}
-.composer{display:flex;gap:8px;margin-top:10px}
-textarea,input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0c1426;color:white;font-size:14px}
-textarea{resize:vertical;min-height:48px;max-height:130px}
-button{border:0;border-radius:8px;background:var(--gold);padding:11px 14px;font-weight:bold;cursor:pointer}
-.secondary{background:#293954;color:white}
-.danger{background:#522c38;color:#ffd9df}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.quick{display:flex;flex-wrap:wrap;gap:8px}
-.quick button{font-size:12px}
-label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}
-.notice{font-size:12px;color:var(--muted);line-height:1.7}
-.task{padding:10px;border-bottom:1px solid var(--line);font-size:13px}
-@media(max-width:600px){main{padding:10px}.chatbox{height:350px}.composer button{padding:10px}.grid{grid-template-columns:1fr}}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px 16px;background:#101a2b;
+  border-bottom:1px solid var(--border);
+}
+.brand{color:var(--gold);font-size:22px;font-weight:800}
+.sub{color:var(--muted);font-size:12px;margin-top:6px}
+nav{
+  display:flex;gap:8px;overflow-x:auto;padding:12px;
+  background:#0d1524;border-bottom:1px solid var(--border);
+}
+nav a{
+  color:#dce7f8;text-decoration:none;white-space:nowrap;
+  background:var(--panel2);padding:9px 12px;border-radius:8px;
+  font-size:13px;
+}
+main{max-width:950px;margin:auto;padding:16px}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:16px;margin-bottom:15px;
+}
+h2{font-size:18px;margin:0 0 12px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+input,textarea,button{
+  font:inherit;border-radius:9px;
+}
+input,textarea{
+  width:100%;padding:12px;background:#091323;
+  border:1px solid var(--border);color:var(--text);
+  margin:7px 0 12px;
+}
+textarea{min-height:90px;resize:vertical}
+button{
+  padding:11px 15px;border:0;cursor:pointer;
+  background:var(--gold);color:#151515;font-weight:700;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:var(--panel2);color:var(--text);
+  border:1px solid var(--border)}
+.danger{background:#57252c;color:white}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row button{flex:1}
+.status{font-size:13px;color:var(--muted);margin-top:8px}
+#loginPanel{max-width:500px;margin:25px auto}
+#chat{
+  min-height:260px;max-height:55vh;overflow-y:auto;
+  background:#091323;border:1px solid var(--border);
+  border-radius:10px;padding:12px;
+}
+.message{
+  padding:11px 12px;border-radius:10px;margin:9px 0;
+  line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.user{background:#203b5b;margin-left:12%}
+.ai{background:#182a27;margin-right:8%}
+.system{background:#302b1c;color:#ffe4a5;font-size:13px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.quick button{font-size:12px;padding:9px}
+#appPanel{display:none}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 </style>
 </head>
+
 <body>
 <header>
-<h1>MAHADEV AI — COMMAND CENTER</h1>
-<p>Your Company • Your AI Team • Your Final Authority</p>
-<div class="status"><span class="dot"></span> Interface Ready — AI Backend Connection Pending</div>
+  <div class="brand">MAHADEV ENTERPRISE</div>
+  <div class="sub">AI COMMAND CENTER · CEO CONTROL PANEL</div>
 </header>
+
 <nav>
-<a href="ceo.html">CEO Dashboard</a>
-<a href="chief-manager.html">Chief Manager</a>
-<a href="agents.html">Agents</a>
-<a href="departments.html">Departments</a>
-<a href="tasks.html">Tasks</a>
-<a href="reports.html">Reports</a>
-<a href="approvals.html">Approvals</a>
-<a href="ai-chat.html">AI Chat</a>
-<a href="voice.html">Voice</a>
+  <a href="ceo.html">CEO Dashboard</a>
+  <a href="chief-manager.html">Chief Manager</a>
+  <a href="agents.html">AI Agents</a>
+  <a href="departments.html">Departments</a>
+  <a href="tasks.html">Tasks</a>
+  <a href="reports.html">Reports</a>
+  <a href="approvals.html">Approvals</a>
+  <a href="ai-chat.html">AI Chat</a>
+  <a href="voice.html">Voice</a>
+  <a href="settings.html">Settings</a>
 </nav>
+
 <main>
 
-<section class="panel">
-<h2>Chat with MAHADEV AI</h2>
-<div class="chatbox" id="chat">
-<div class="message ai">
-<small>MAHADEV AI • LOCAL INTERFACE</small>
-Namaste! Welcome to MAHADEV ENTERPRISE Command Center.
+  <section id="loginPanel" class="card">
+    <h2>CEO Secure Login</h2>
+    <p class="muted">
+      તમારા Supabase Auth એકાઉન્ટથી Login કરો.
+      તમારો Email અને Password અહીં તમારા પોતાના ફોનમાં જ દાખલ કરો.
+    </p>
 
-You can write your instructions here. This interface can save your messages and create local task records. Real AI responses will be enabled after secure backend integration.
-</div>
-</div>
-<div class="composer">
-<textarea id="message" placeholder="Type your command..."></textarea>
-<button id="send">Send</button>
-</div>
-<p class="notice">Enter key to send • Shift + Enter for a new line</p>
-</section>
+    <label>Email Address</label>
+    <input id="email" type="email" placeholder="CEO email" autocomplete="username">
 
-<section class="panel">
-<h2>Quick Commands</h2>
-<div class="quick">
-<button class="secondary" onclick="quick('Show my company task summary')">Task Summary</button>
-<button class="secondary" onclick="quick('Create a FASTag customer lead generation task')">FASTag Leads</button>
-<button class="secondary" onclick="quick('Prepare a marketing research task')">Marketing Research</button>
-<button class="secondary" onclick="quick('Show pending CEO approvals')">Pending Approvals</button>
-<button class="secondary" onclick="quick('Prepare company performance report')">Company Report</button>
-</div>
-</section>
+    <label>Password</label>
+    <input id="password" type="password" placeholder="Supabase account password" autocomplete="current-password">
 
-<section class="panel">
-<h2>Assign a Task to Chief Manager</h2>
-<form id="taskForm">
-<label>Task Title *</label>
-<input id="taskTitle" required maxlength="120" placeholder="What should the team do?">
-<label>Instructions</label>
-<textarea id="taskDescription" placeholder="Write detailed instructions..."></textarea>
-<div class="grid">
-<div>
-<label>Department</label>
-<select id="taskDepartment">
-<option>Sales</option><option>Marketing</option><option>Operations</option>
-<option>Accounts</option><option>HR</option><option>Customer Support</option>
-<option>FASTag Support</option><option>Research & Analyst</option>
-</select>
-</div>
-<div>
-<label>Priority</label>
-<select id="taskPriority">
-<option>Normal</option><option>High</option><option>Urgent</option><option>Low</option>
-</select>
-</div>
-</div>
-<label>Deadline</label>
-<input id="taskDeadline" type="date">
-<button type="submit">Save & Assign Task</button>
-</form>
-<p class="notice">This saves the task locally for now. It does not yet send a live instruction to an AI agent.</p>
-</section>
+    <button id="loginBtn" onclick="login()">Login Securely</button>
+    <div id="loginStatus" class="status">Login જરૂરી છે.</div>
+  </section>
 
-<section class="panel">
-<h2>Recent Local Tasks</h2>
-<div id="recentTasks"></div>
-</section>
+  <section id="appPanel">
+    <div class="card">
+      <div class="row">
+        <div style="flex:1">
+          <h2>AI Assistant</h2>
+          <div id="accountStatus" class="status">Checking session...</div>
+        </div>
+        <button class="secondary" onclick="logout()">Logout</button>
+      </div>
+      <p class="muted">
+        Gemini AI Assistant · Supabase Edge Function · CEO Approval Authority
+      </p>
+    </div>
 
-<section class="panel">
-<h2>Command History</h2>
-<div id="history"></div>
-<button class="danger" onclick="clearHistory()">Clear Chat History</button>
-<p class="notice">Messages are stored in this browser only. Do not enter passwords, OTPs, API keys, bank details or confidential customer information here.</p>
-</section>
+    <div class="card">
+      <h2>Chat with MAHADEV AI</h2>
+      <div id="chat" aria-live="polite">
+        <div class="message system">
+          MAHADEV AI તૈયાર છે. તમારો પ્રશ્ન લખો.
+        </div>
+      </div>
+
+      <div class="quick">
+        <button class="secondary" onclick="quick('Give me a summary of pending tasks.')">Task Summary</button>
+        <button class="secondary" onclick="quick('Help me review FASTag lead follow-up priorities.')">FASTag Leads</button>
+        <button class="secondary" onclick="quick('Prepare a marketing plan for MAHADEV ENTERPRISE in Gujarat.')">Marketing</button>
+        <button class="secondary" onclick="quick('Explain how to review pending approval requests.')">Approvals</button>
+        <button class="secondary" onclick="quick('Prepare a daily business report format for MAHADEV ENTERPRISE.')">Company Report</button>
+      </div>
+
+      <label for="message">તમારો મેસેજ</label>
+      <textarea id="message" placeholder="Ask MAHADEV AI..." onkeydown="handleEnter(event)"></textarea>
+
+      <div class="row">
+        <button id="sendBtn" onclick="sendMessage()">Send to AI</button>
+        <button class="secondary" onclick="clearChat()">Clear Chat</button>
+      </div>
+      <div id="chatStatus" class="status">
+        AI connection માટે Login કરો.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Security & Authority</h2>
+      <p class="muted">
+        • CEO પાસે અંતિમ નિર્ણયનો અધિકાર રહેશે.<br>
+        • AI પોતાની રીતે Payment અથવા Customer Commitment નહીં કરે.<br>
+        • AI પોતાની રીતે મહત્વપૂર્ણ Data Delete નહીં કરે.<br>
+        • Gemini API Key ફક્ત Supabase Secretમાં રહેશે.
+      </p>
+    </div>
+  </section>
 </main>
 
+<footer>MAHADEV ENTERPRISE · CEO CONTROLLED AI SYSTEM</footer>
+
 <script>
-const CHAT_KEY="mahadev_ai_chat_v1";
-const TASK_KEY="mahadev_tasks_v1";
-function read(key){
- try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[]}
- catch(e){return []}
+/* ==========================================
+   1. ADD YOUR TWO PUBLIC SUPABASE DETAILS
+   ========================================== */
+
+const SUPABASE_URL = "SUPABASE_URL_HERE";
+const SUPABASE_PUBLISHABLE_KEY = "SUPABASE_PUBLISHABLE_KEY_HERE";
+
+/* ==========================================
+   2. SUPABASE CLIENT
+   ========================================== */
+
+let supabaseClient = null;
+let busy = false;
+
+const loginPanel = document.getElementById("loginPanel");
+const appPanel = document.getElementById("appPanel");
+const chatBox = document.getElementById("chat");
+
+function setLoginStatus(message) {
+  document.getElementById("loginStatus").textContent = message;
 }
-let messages=read(CHAT_KEY);
-function saveMessages(){localStorage.setItem(CHAT_KEY,JSON.stringify(messages))}
-function safe(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function setChatStatus(message) {
+  document.getElementById("chatStatus").textContent = message;
 }
-function addMessage(role,text){
- messages.push({role,text:String(text),time:new Date().toISOString()});
- if(messages.length>200)messages=messages.slice(-200);
- saveMessages();
- renderChat();
+
+function addMessage(type, message) {
+  const item = document.createElement("div");
+  item.className = "message " + type;
+  item.textContent = message;
+  chatBox.appendChild(item);
+  chatBox.scrollTop = chatBox.scrollHeight;
 }
-function renderChat(){
- const box=document.getElementById("chat");
- box.innerHTML=messages.map(m=>`
- <div class="message ${m.role==="user"?"user":"ai"}">
- <small>${m.role==="user"?"YOU":"MAHADEV AI • LOCAL MODE"} — ${safe(new Date(m.time).toLocaleString())}</small>
- ${safe(m.text)}
- </div>`).join("");
- box.scrollTop=box.scrollHeight;
+
+function configurationReady() {
+  return SUPABASE_URL.startsWith("https://") &&
+    SUPABASE_PUBLISHABLE_KEY.length > 20 &&
+    !SUPABASE_URL.includes("_HERE") &&
+    !SUPABASE_PUBLISHABLE_KEY.includes("_HERE");
 }
-function sendMessage(){
- const input=document.getElementById("message");
- const value=input.value.trim();
- if(!value)return;
- addMessage("user",value);
- input.value="";
- addMessage("ai","Your command has been saved in the local Command History. Live AI processing is not connected yet. Use the Task Assignment section to save a task for the team.");
+
+function showLoggedOut() {
+  loginPanel.style.display = "block";
+  appPanel.style.display = "none";
 }
-function quick(text){
- document.getElementById("message").value=text;
- sendMessage();
+
+function showLoggedIn(user) {
+  loginPanel.style.display = "none";
+  appPanel.style.display = "block";
+  document.getElementById("accountStatus").textContent =
+    "Logged in: " + user.email;
+  setChatStatus("Secure session active. Gemini AI માટે તૈયાર.");
 }
-document.getElementById("send").addEventListener("click",sendMessage);
-document.getElementById("message").addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}
-});
-document.getElementById("taskForm").addEventListener("submit",e=>{
- e.preventDefault();
- const title=document.getElementById("taskTitle").value.trim();
- if(!title)return;
- const tasks=read(TASK_KEY);
- tasks.unshift({
-  id:"MH-"+Date.now().toString(36).toUpperCase(),
-  title,
-  description:document.getElementById("taskDescription").value.trim(),
-  department:document.getElementById("taskDepartment").value,
-  agent:"Chief Manager",
-  priority:document.getElementById("taskPriority").value,
-  deadline:document.getElementById("taskDeadline").value,
-  approval:"No",
-  createdBy:"CEO via AI Chat",
-  status:"Pending",
-  report:"",
-  createdAt:new Date().toISOString()
- });
- localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
- e.target.reset();
- addMessage("ai","Task saved locally: "+title+". It is now visible in the Task Center. Live agent execution will be connected later.");
- renderTasks();
-});
-function renderTasks(){
- const tasks=read(TASK_KEY).slice(0,8);
- document.getElementById("recentTasks").innerHTML=tasks.length?
- tasks.map(t=>`<div class="task"><b>${safe(t.title)}</b><br>
- <span class="notice">${safe(t.department)} • ${safe(t.status||"Pending")} • ${safe(t.priority||"Normal")}</span></div>`).join("")
- :'<p class="notice">No tasks saved yet.</p>';
+
+/* ==========================================
+   3. LOGIN
+   ========================================== */
+
+async function login() {
+  if (!supabaseClient) {
+    setLoginStatus("Supabase URL અને Publishable Key પહેલાં સેટ કરો.");
+    return;
+  }
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    setLoginStatus("Email અને Password બંને દાખલ કરો.");
+    return;
+  }
+
+  const button = document.getElementById("loginBtn");
+  button.disabled = true;
+  setLoginStatus("Login થઈ રહ્યું છે...");
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({ email, password });
+
+    if (error) throw error;
+
+    showLoggedIn(data.user);
+    addMessage("system", "CEO Login સફળ થયું. MAHADEV AI તૈયાર છે.");
+  } catch (error) {
+    setLoginStatus("Login નિષ્ફળ: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
 }
-function renderHistory(){
- document.getElementById("history").innerHTML=messages.length?
- messages.slice(-10).reverse().map(m=>`<div class="task"><b>${m.role==="user"?"You":"MAHADEV AI"}</b><br>${safe(m.text)}<br><span class="notice">${safe(new Date(m.time).toLocaleString())}</span></div>`).join("")
- :'<p class="notice">No command history.</p>';
+
+/* ==========================================
+   4. LOGOUT
+   ========================================== */
+
+async function logout() {
+  if (!supabaseClient) return;
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    setChatStatus("Logout error: " + error.message);
+    return;
+  }
+
+  showLoggedOut();
+  setLoginStatus("Logout સફળ થયું.");
 }
-function clearHistory(){
- if(!confirm("Clear all local chat messages?"))return;
- messages=[];
- saveMessages();
- renderChat();
- renderHistory();
+
+/* ==========================================
+   5. SEND MESSAGE TO GEMINI FUNCTION
+   ========================================== */
+
+async function sendMessage() {
+  if (busy) return;
+
+  const input = document.getElementById("message");
+  const message = input.value.trim();
+
+  if (!message) {
+    setChatStatus("પહેલાં તમારો પ્રશ્ન લખો.");
+    return;
+  }
+
+  if (!supabaseClient) {
+    setChatStatus("Supabase configuration ઉપલબ્ધ નથી.");
+    return;
+  }
+
+  const { data: sessionData } =
+    await supabaseClient.auth.getSession();
+
+  if (!sessionData.session) {
+    showLoggedOut();
+    setChatStatus("Session સમાપ્ત થયું. ફરી Login કરો.");
+    return;
+  }
+
+  addMessage("user", message);
+  input.value = "";
+
+  busy = true;
+  const sendBtn = document.getElementById("sendBtn");
+  sendBtn.disabled = true;
+  setChatStatus("Gemini AI જવાબ તૈયાર કરી રહ્યું છે...");
+
+  try {
+    const { data, error } =
+      await supabaseClient.functions.invoke("ai-assistant", {
+        body: { message: message }
+      });
+
+    if (error) {
+      let details = error.message || "Function request failed";
+      if (error.context && typeof error.context.json === "function") {
+        try {
+          const body = await error.context.json();
+          details += "\n" + JSON.stringify(body);
+        } catch (_) {}
+      }
+      throw new Error(details);
+    }
+
+    if (!data) throw new Error("AI તરફથી ખાલી જવાબ મળ્યો.");
+
+    if (data.success === false) {
+      throw new Error(data.error || data.message || "AI request failed.");
+    }
+
+    const answer = data.answer || data.reply ||
+      data.response || data.message;
+
+    if (!answer) {
+      throw new Error("જવાબ મળ્યો, પરંતુ ઓળખી શકાય તેવો answer field નથી.");
+    }
+
+    addMessage("ai", String(answer));
+    setChatStatus("AI જવાબ સફળતાપૂર્વક મળ્યો.");
+  } catch (error) {
+    addMessage("system", "AI Error: " + error.message);
+    setChatStatus("જવાબ મેળવવામાં સમસ્યા આવી. ફરી પ્રયાસ કરો.");
+  } finally {
+    busy = false;
+    sendBtn.disabled = false;
+  }
 }
-renderChat();
-renderTasks();
-renderHistory();
+
+/* ==========================================
+   6. QUICK COMMANDS
+   ========================================== */
+
+function quick(text) {
+  document.getElementById("message").value = text;
+  sendMessage();
+}
+
+function handleEnter(event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+}
+
+/* ==========================================
+   7. CLEAR CHAT
+   ========================================== */
+
+function clearChat() {
+  chatBox.innerHTML = "";
+  addMessage("system", "Chat screen સાફ કરવામાં આવી છે.");
+  setChatStatus("નવી વાતચીત શરૂ કરો.");
+}
+
+/* ==========================================
+   8. STARTUP & SESSION CHECK
+   ========================================== */
+
+async function initializeApp() {
+  if (!configurationReady()) {
+    setLoginStatus("HTMLમાં Supabase URL અને Publishable Key ભરો.");
+    showLoggedOut();
+    return;
+  }
+
+  if (!window.supabase || !window.supabase.createClient) {
+    setLoginStatus("Supabase library load થઈ નથી. Internet તપાસો.");
+    return;
+  }
+
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY,
+    {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    }
+  );
+
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    setLoginStatus("Session error: " + error.message);
+    showLoggedOut();
+    return;
+  }
+
+  if (data.session && data.session.user) {
+    showLoggedIn(data.session.user);
+  } else {
+    showLoggedOut();
+    setLoginStatus("તમારા CEO Supabase accountથી Login કરો.");
+  }
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    if (session && session.user) {
+      showLoggedIn(session.user);
+    } else {
+      showLoggedOut();
+    }
+  });
+}
+
+initializeApp();
 </script>
 </body>
 </html>
